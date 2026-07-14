@@ -1,0 +1,9 @@
+export const APP_NAME = 'BeautyStore'
+export const APP_DESCRIPTION = 'Beauty Products E-Commerce Platform'
+export const APP_VERSION = '0.1.0'
+export const DEFAULT_LOCALE = 'en-US'
+export const DEFAULT_CURRENCY = 'USD'
+export const DEFAULT_PAGE_SIZE = 12
+export const MAX_PAGE_SIZE = 100
+export const DEBOUNCE_DELAY_MS = 300
+export const TOAST_DURATION_MS = 4000
