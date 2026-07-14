@@ -7,6 +7,7 @@ import {
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
+import { ImageUploadField } from '@/components/admin/ImageUploadField'
 import { toast } from '@/store'
 import { ROUTES } from '@/constants'
 import { cn } from '@/utils'
@@ -168,20 +169,22 @@ export function SettingsPage() {
           ) : null}
 
           {tab === 'Branding' ? (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Input
-                label="Logo URL"
+            <div className="grid gap-4 sm:grid-cols-2">
+              <ImageUploadField
+                label="Store logo"
                 value={form.branding.logoUrl}
-                onChange={(e) =>
-                  setForm({ ...form, branding: { ...form.branding, logoUrl: e.target.value } })
+                onChange={(logoUrl) =>
+                  setForm({ ...form, branding: { ...form.branding, logoUrl } })
                 }
+                folder="branding"
               />
-              <Input
-                label="Favicon URL"
+              <ImageUploadField
+                label="Favicon"
                 value={form.branding.faviconUrl}
-                onChange={(e) =>
-                  setForm({ ...form, branding: { ...form.branding, faviconUrl: e.target.value } })
+                onChange={(faviconUrl) =>
+                  setForm({ ...form, branding: { ...form.branding, faviconUrl } })
                 }
+                folder="branding"
               />
               <Input
                 label="Primary color"

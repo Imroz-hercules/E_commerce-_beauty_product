@@ -81,6 +81,7 @@ class ProductCreate(BaseModel):
     seo_description: str | None = Field(default=None, max_length=500)
     weight_grams: int = Field(default=0, ge=0)
     low_stock_threshold: int = Field(default=10, ge=0)
+    initial_stock: int = Field(default=0, ge=0)
     category_id: uuid.UUID | None = None
     brand_id: uuid.UUID | None = None
 

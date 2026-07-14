@@ -78,9 +78,17 @@ function toCreateBody(input: Omit<AdminProduct, 'id' | 'createdAt' | 'updatedAt'
     seo_description: input.seoDescription,
     weight_grams: input.weightGrams,
     low_stock_threshold: input.lowStockThreshold,
+    initial_stock: input.stock ?? 0,
     category_id: input.categoryId || null,
     brand_id: input.brandId || null,
   }
+}
+
+async function syncStock(productId: string, stock: number, lowStockThreshold?: number) {
+  await apiClient.patch(`/products/${productId}/stock`, {
+    quantity: stock,
+    low_stock_threshold: lowStockThreshold,
+  })
 }
 
 export const productService = {
@@ -104,8 +112,26 @@ export const productService = {
   async create(input: Omit<AdminProduct, 'id' | 'createdAt' | 'updatedAt' | 'slug'> & { slug?: string }) {
     const { data } = await apiClient.post<ApiEnvelope<BackendProduct>>('/products', toCreateBody(input))
     if (!data.success || !data.data) throw new Error(data.message || 'Create failed')
-    const product = mapAdminProduct(data.data)
-    // Attach extra images if provided
+    let product = mapAdminProduct(data.data)
+
+    // Ensure stock is applied even if older API ignores initial_stock
+    if (typeof input.stock === 'number' && input.stock >= 0) {
+      try {
+        const { data: stockData } = await apiClient.patch<ApiEnvelope<BackendProduct>>(
+          `/products/${product.id}/stock`,
+          {
+            quantity: input.stock,
+            low_stock_threshold: input.lowStockThreshold,
+          },
+        )
+        if (stockData.success && stockData.data) {
+          product = mapAdminProduct(stockData.data)
+        }
+      } catch {
+        // keep created product if stock sync fails
+      }
+    }
+
     for (const [index, url] of (input.images ?? []).entries()) {
       if (!url || url === input.thumbnail) continue
       try {
@@ -147,7 +173,19 @@ export const productService = {
 
     const { data } = await apiClient.put<ApiEnvelope<BackendProduct>>(`/products/${id}`, body)
     if (!data.success || !data.data) throw new Error(data.message || 'Update failed')
-    return mapAdminProduct(data.data)
+    let product = mapAdminProduct(data.data)
+
+    if (typeof patch.stock === 'number' && patch.stock >= 0) {
+      try {
+        await syncStock(id, patch.stock, patch.lowStockThreshold)
+        const refreshed = await this.getById(id)
+        if (refreshed) product = refreshed
+      } catch {
+        // keep product update even if stock sync fails
+      }
+    }
+
+    return product
   },
 
   async remove(id: string) {

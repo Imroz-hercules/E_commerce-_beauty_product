@@ -2,6 +2,7 @@ import { apiClient } from './client'
 import { ApiErrorHandler } from './errors'
 import { mapPagination, type ApiEnvelope, type BackendPagination, type PaginatedResult } from './types'
 import type { Brand, Category, Product, Review } from '@/types'
+import { imageService } from '@/services/media/imageService'
 
 function num(value: unknown, fallback = 0): number {
   if (typeof value === 'number' && !Number.isNaN(value)) return value
@@ -101,9 +102,11 @@ interface BackendReview {
 
 export function mapProduct(raw: BackendProduct): Product {
   const images =
-    raw.images?.map((img) => (typeof img === 'string' ? img : img.image_url || img.url || '')).filter(Boolean) ??
-    []
-  const thumbnail = raw.thumbnail_url || images[0] || ''
+    raw.images
+      ?.map((img) => (typeof img === 'string' ? img : img.image_url || img.url || ''))
+      .filter(Boolean)
+      .map((url) => imageService.resolveUrl(url)) ?? []
+  const thumbnail = imageService.resolveUrl(raw.thumbnail_url || images[0] || '')
   const price = num(raw.price)
   const mrp = num(raw.mrp, price)
   return {
@@ -143,7 +146,7 @@ export function mapCategory(raw: BackendCategory): Category {
     id: raw.id,
     name: raw.name,
     slug: raw.slug,
-    image: raw.image_url ?? '',
+    image: imageService.resolveUrl(raw.image_url ?? ''),
     description: raw.description ?? undefined,
     productCount: raw.product_count ?? undefined,
   }
@@ -154,9 +157,9 @@ export function mapBrand(raw: BackendBrand): Brand {
     id: raw.id,
     name: raw.name,
     slug: raw.slug,
-    logo: raw.logo_url ?? '',
+    logo: imageService.resolveUrl(raw.logo_url ?? ''),
     description: raw.description ?? undefined,
-    banner: raw.banner_url ?? undefined,
+    banner: raw.banner_url ? imageService.resolveUrl(raw.banner_url) : undefined,
   }
 }
 

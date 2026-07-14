@@ -16,8 +16,10 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
 import { DeleteDialog } from '@/components/feedback/DeleteDialog'
+import { ImageUploadField } from '@/components/admin/ImageUploadField'
 import { toast } from '@/store'
 import { ROUTES } from '@/constants'
+import { imageService } from '@/services/media/imageService'
 import { brandService } from '../services/brandService'
 
 const emptyForm = {
@@ -142,7 +144,7 @@ export function BrandsPage() {
       hideable: false,
       cell: (row) =>
         row.logo ? (
-          <img src={row.logo} alt="" className="size-10 rounded object-cover" />
+          <img src={imageService.resolveUrl(row.logo)} alt="" className="size-10 rounded object-cover" />
         ) : (
           <span className="text-text-muted">—</span>
         ),
@@ -249,7 +251,12 @@ export function BrandsPage() {
         <div className="space-y-3">
           <Input label="Name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
           <Input label="Slug" value={form.slug} onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))} hint="Leave blank to auto-generate" />
-          <Input label="Logo URL" value={form.logo} onChange={(e) => setForm((f) => ({ ...f, logo: e.target.value }))} />
+          <ImageUploadField
+            label="Brand logo"
+            value={form.logo}
+            onChange={(logo) => setForm((f) => ({ ...f, logo }))}
+            folder="brands"
+          />
           <Textarea label="Description" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} />
           <div className="flex flex-col gap-1.5">
             <label htmlFor="brand-status" className="text-sm font-medium text-text">

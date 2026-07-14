@@ -16,8 +16,10 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
 import { DeleteDialog } from '@/components/feedback/DeleteDialog'
+import { ImageUploadField } from '@/components/admin/ImageUploadField'
 import { toast } from '@/store'
 import { ROUTES } from '@/constants'
+import { imageService } from '@/services/media/imageService'
 import { categoryService } from '../services/categoryService'
 
 const emptyForm = {
@@ -159,7 +161,7 @@ export function CategoriesPage() {
       hideable: false,
       cell: (row) =>
         row.image ? (
-          <img src={row.image} alt="" className="size-10 rounded object-cover" />
+          <img src={imageService.resolveUrl(row.image)} alt="" className="size-10 rounded object-cover" />
         ) : (
           <span className="text-text-muted">—</span>
         ),
@@ -302,7 +304,12 @@ export function CategoriesPage() {
               <option value="archived">Archived</option>
             </select>
           </div>
-          <Input label="Image URL" value={form.image} onChange={(e) => setForm((f) => ({ ...f, image: e.target.value }))} />
+          <ImageUploadField
+            label="Category image"
+            value={form.image}
+            onChange={(image) => setForm((f) => ({ ...f, image }))}
+            folder="categories"
+          />
           <Input label="Icon" value={form.icon} onChange={(e) => setForm((f) => ({ ...f, icon: e.target.value }))} />
           <Textarea label="Description" value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} />
           <Input label="SEO title" value={form.seoTitle} onChange={(e) => setForm((f) => ({ ...f, seoTitle: e.target.value }))} />

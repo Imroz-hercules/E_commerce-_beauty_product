@@ -1,4 +1,5 @@
 import type { CartLine, CartTotals, Coupon, ShippingOption, Product } from '@/types'
+import { imageService } from '@/services/media/imageService'
 
 const PLACEHOLDER_IMAGE =
   'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80'
@@ -6,7 +7,7 @@ const PLACEHOLDER_IMAGE =
 export function cartLineToProduct(line: CartLine): Product {
   const price = line.price ?? 0
   const mrp = line.mrp ?? price
-  const thumbnail = line.thumbnail || PLACEHOLDER_IMAGE
+  const thumbnail = imageService.resolveUrl(line.thumbnail || PLACEHOLDER_IMAGE)
   return {
     id: line.productId ?? line.slug,
     slug: line.slug,

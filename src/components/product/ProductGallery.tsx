@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ChevronLeft, ChevronRight, Maximize2, ZoomIn } from 'lucide-react'
 import { ImageZoom } from './ImageZoom'
 import { cn } from '@/utils'
+import { imageService } from '@/services/media/imageService'
 
 interface ProductGalleryProps {
   images: string[]
@@ -10,13 +11,14 @@ interface ProductGalleryProps {
 }
 
 export function ProductGallery({ images, alt, className }: ProductGalleryProps) {
+  const resolved = images.map((image) => imageService.resolveUrl(image)).filter(Boolean)
   const [index, setIndex] = useState(0)
   const [zoomOpen, setZoomOpen] = useState(false)
-  const current = images[index] ?? images[0]
+  const current = resolved[index] ?? resolved[0]
 
   if (!current) return null
 
-  const go = (next: number) => setIndex((next + images.length) % images.length)
+  const go = (next: number) => setIndex((next + resolved.length) % resolved.length)
 
   return (
     <div className={cn('space-y-3', className)}>
@@ -48,7 +50,7 @@ export function ProductGallery({ images, alt, className }: ProductGalleryProps) 
           </button>
         </div>
 
-        {images.length > 1 ? (
+        {resolved.length > 1 ? (
           <>
             <button
               type="button"
@@ -70,9 +72,9 @@ export function ProductGallery({ images, alt, className }: ProductGalleryProps) 
         ) : null}
       </div>
 
-      {images.length > 1 ? (
+      {resolved.length > 1 ? (
         <div className="flex gap-2 overflow-x-auto">
-          {images.map((image, i) => (
+          {resolved.map((image, i) => (
             <button
               key={image}
               type="button"

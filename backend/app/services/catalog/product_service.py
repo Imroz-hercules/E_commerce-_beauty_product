@@ -102,7 +102,7 @@ class ProductService(BaseService):
         self.products.add(product)
         self.inventory.create_for_product(
             product.id,
-            stock=0,
+            stock=max(int(payload.initial_stock), 0),
             reserved=0,
             low_stock_threshold=payload.low_stock_threshold,
         )

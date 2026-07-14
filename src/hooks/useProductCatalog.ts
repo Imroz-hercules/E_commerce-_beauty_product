@@ -21,13 +21,13 @@ function mapSort(sort: ProductSortOption): { sort?: string; direction?: string }
     case 'price-desc':
       return { sort: 'price', direction: 'desc' }
     case 'best-selling':
-      return { sort: 'best_seller', direction: 'desc' }
+      return { sort: 'best_selling', direction: 'desc' }
     case 'rating':
       return { sort: 'rating', direction: 'desc' }
     case 'newest':
     case 'newest-first':
     default:
-      return { sort: 'created_at', direction: 'desc' }
+      return { sort: 'newest', direction: 'desc' }
   }
 }
 

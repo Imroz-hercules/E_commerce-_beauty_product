@@ -7,7 +7,8 @@ import { AdminCard } from '@/features/admin/shared'
 import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
 import { Button } from '@/components/ui/Button'
-import { cn } from '@/utils'
+import { ImageGalleryField, ImageUploadField } from '@/components/admin/ImageUploadField'
+import { formatPrice, cn } from '@/utils'
 import { brandService } from '@/features/admin/brands/services/brandService'
 import { categoryService } from '@/features/admin/categories/services/categoryService'
 import { imageService } from '@/services/media/imageService'
@@ -26,8 +27,11 @@ const productFormSchema = z.object({
   stock: z.number().min(0),
   lowStockThreshold: z.number().min(0),
   sku: z.string().min(2),
-  thumbnail: z.url('Enter a valid image URL'),
-  images: z.string().min(1, 'At least one image URL'),
+  thumbnail: z
+    .string()
+    .min(1, 'Thumbnail is required')
+    .refine((value) => imageService.validateUrl(value), 'Upload an image or enter a valid URL'),
+  images: z.string().min(1, 'Add at least one gallery image'),
   tags: z.string(),
   status: z.enum(['active', 'draft', 'archived']),
   featured: z.boolean(),
@@ -76,8 +80,8 @@ function toValues(
       stock: 0,
       lowStockThreshold: 10,
       sku: '',
-      thumbnail: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80',
-      images: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=80',
+      thumbnail: '',
+      images: '',
       tags: '',
       status: 'draft',
       featured: false,
@@ -123,6 +127,7 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
     handleSubmit,
     control,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<ProductFormValues>({
     resolver: zodResolver(productFormSchema),
@@ -236,30 +241,29 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
 
         {section === 'images' ? (
           <AdminCard title="Images & gallery">
-            <div className="space-y-4">
-              <Input
-                label="Thumbnail URL"
-                error={errors.thumbnail?.message}
-                {...register('thumbnail', {
-                  validate: (value) =>
-                    imageService.validateUrl(value) || 'Enter a valid image URL',
-                })}
+            <div className="space-y-6">
+              <ImageUploadField
+                label="Thumbnail"
+                value={values.thumbnail ?? ''}
+                onChange={(url) => {
+                  setValue('thumbnail', url, { shouldValidate: true, shouldDirty: true })
+                  if (url && !(values.images ?? '').trim()) {
+                    setValue('images', url, { shouldValidate: true, shouldDirty: true })
+                  }
+                }}
+                folder="products"
               />
-              <Textarea
-                label="Gallery image URLs (one per line)"
-                rows={4}
-                error={errors.images?.message}
-                {...register('images')}
+              {errors.thumbnail?.message ? (
+                <p className="text-xs text-danger">{errors.thumbnail.message}</p>
+              ) : null}
+              <ImageGalleryField
+                label="Gallery images"
+                value={values.images ?? ''}
+                onChange={(next) => setValue('images', next, { shouldValidate: true, shouldDirty: true })}
+                folder="products"
               />
-              <p className="text-xs text-text-muted">
-                Paste absolute image URLs. Multipart upload will be added later.
-              </p>
-              {values.thumbnail ? (
-                <img
-                  src={imageService.resolveUrl(values.thumbnail)}
-                  alt=""
-                  className="h-32 rounded-md object-cover"
-                />
+              {errors.images?.message ? (
+                <p className="text-xs text-danger">{errors.images.message}</p>
               ) : null}
             </div>
           </AdminCard>
@@ -292,11 +296,15 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
         {section === 'preview' ? (
           <AdminCard title="Preview">
             <div className="grid gap-4 md:grid-cols-[160px_1fr]">
-              <img src={values.thumbnail} alt="" className="aspect-square rounded-md object-cover" />
+              <img
+                src={imageService.resolveUrl(values.thumbnail)}
+                alt=""
+                className="aspect-square rounded-md object-cover"
+              />
               <div className="space-y-2">
                 <p className="font-display text-xl font-semibold text-text">{values.name || 'Untitled product'}</p>
                 <p className="text-sm text-text-muted">{values.shortDescription || 'No short description yet.'}</p>
-                <p className="text-lg font-medium text-primary">${Number(values.price || 0).toFixed(2)}</p>
+                <p className="text-lg font-medium text-primary">{formatPrice(Number(values.price || 0))}</p>
                 <p className="text-xs text-text-muted">
                   SKU {values.sku || '—'} · Stock {values.stock} · {values.status}
                 </p>

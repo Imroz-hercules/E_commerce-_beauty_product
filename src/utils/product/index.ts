@@ -1,7 +1,9 @@
 import type { Product, ProductFilterState, ProductSortOption } from '@/types'
+import { imageService } from '@/services/media/imageService'
 
 export function getProductImage(product: Product): string {
-  return product.thumbnail || product.images[0] || ''
+  const raw = product.thumbnail || product.images[0] || ''
+  return imageService.resolveUrl(raw)
 }
 
 export function isInStock(product: Product): boolean {

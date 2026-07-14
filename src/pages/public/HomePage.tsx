@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import {
   Truck,
   Sparkles,
@@ -35,7 +36,9 @@ import {
   useHomeFeatured,
   useHomeBestsellers,
   useHomeTrending,
+  useHomeNewArrivals,
   useHomeBanners,
+  useShopProducts,
 } from '@/features/catalog'
 import type { HeroSlide } from '@/types'
 import { Spinner } from '@/components/ui/Spinner'
@@ -93,20 +96,36 @@ export function HomePage() {
   const categoriesQuery = useCategories({ page_size: 8, active_only: true })
   const brandsQuery = useBrands({ page_size: 12, active_only: true })
   const featuredQuery = useHomeFeatured(4)
+  const newArrivalsQuery = useHomeNewArrivals(4)
+  const shopQuery = useShopProducts({ page_size: 8, sort: 'newest', direction: 'desc' })
   const bestsellersQuery = useHomeBestsellers(4)
   const trendingQuery = useHomeTrending(4)
   const bannersQuery = useHomeBanners()
 
   const categories = categoriesQuery.data?.items ?? []
   const brands = brandsQuery.data?.items ?? []
-  const featured = featuredQuery.data ?? []
-  const bestSellers = bestsellersQuery.data ?? []
-  const trending = trendingQuery.data ?? []
+  const featured = useMemo(() => {
+    const curated = featuredQuery.data ?? []
+    if (curated.length) return curated
+    const arrivals = newArrivalsQuery.data ?? []
+    if (arrivals.length) return arrivals
+    return shopQuery.data?.items ?? []
+  }, [featuredQuery.data, newArrivalsQuery.data, shopQuery.data?.items])
+  const bestSellers = useMemo(() => {
+    const curated = bestsellersQuery.data ?? []
+    if (curated.length) return curated
+    return (shopQuery.data?.items ?? []).slice(0, 4)
+  }, [bestsellersQuery.data, shopQuery.data?.items])
+  const trending = useMemo(() => {
+    const curated = trendingQuery.data ?? []
+    if (curated.length) return curated
+    return (shopQuery.data?.items ?? []).slice(0, 4)
+  }, [trendingQuery.data, shopQuery.data?.items])
   const heroes = bannersToHeroes(bannersQuery.data ?? [])
 
   const loading =
     categoriesQuery.isLoading ||
-    featuredQuery.isLoading ||
+    (featuredQuery.isLoading && newArrivalsQuery.isLoading && shopQuery.isLoading) ||
     bestsellersQuery.isLoading
 
   return (

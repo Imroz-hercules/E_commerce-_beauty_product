@@ -10,6 +10,7 @@ import {
 } from '@/features/admin/shared'
 import { Button } from '@/components/ui/Button'
 import { productDetailsPath } from '@/constants'
+import { imageService } from '@/services/media/imageService'
 
 interface ProductTableProps {
   data: AdminProduct[]
@@ -37,7 +38,13 @@ export function ProductTable({
       id: 'image',
       header: 'Image',
       hideable: false,
-      cell: (row) => <img src={row.thumbnail} alt="" className="size-10 rounded object-cover" />,
+      cell: (row) => (
+        <img
+          src={imageService.resolveUrl(row.thumbnail)}
+          alt=""
+          className="size-10 rounded object-cover"
+        />
+      ),
     },
     {
       id: 'name',
