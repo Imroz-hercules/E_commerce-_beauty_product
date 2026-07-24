@@ -91,18 +91,55 @@ Error:
 
 ## Alembic / apply schema
 
+**Recommended — one script on a new machine:**
+
+```bash
+cd backend
+python -m venv .venv
+
+# Windows
+.\.venv\Scripts\activate
+# macOS / Linux
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+copy .env.example .env   # or: cp .env.example .env
+# Edit DATABASE_URL (host, port, user, password, db name)
+
+# Creates DB (if missing) + all tables via Alembic + RBAC seed + admin user
+.\scripts\setup_database.ps1          # Windows
+# bash scripts/setup_database.sh      # macOS / Linux
+# python scripts/setup_database.py    # either OS
+```
+
+Default admin (override in `.env`):
+
+| Field | Default |
+|-------|---------|
+| Email | `admin@beautystore.local` |
+| Password | `Admin@12345` |
+
+Reset admin password later:
+
+```bash
+python scripts/setup_database.py --reset-admin
+```
+
+Manual steps (equivalent):
+
 ```bash
 cd backend
 .\.venv\Scripts\activate
 
-# Option A — Alembic (preferred once DB is reachable)
+# Option A — Alembic (preferred)
 alembic upgrade head
+python scripts/seed_rbac.py
 
-# Option B — direct create_all helper
+# Option B — ORM create_all only (no migration history)
 python scripts/apply_phase9_schema.py
 ```
 
-Phase 9 revision: `0002_phase9_initial_schema` (creates all domain tables).
+Phase revisions live under `alembic/versions/` (`0002` … `0006`).
 
 ## Tests
 
