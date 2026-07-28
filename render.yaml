@@ -1,0 +1,75 @@
+# BeautyStore — one Render Web Service (Docker: React + FastAPI + Razorpay)
+# Dashboard: New → Blueprint → connect this repo → apply render.yaml
+#
+# After first deploy, set secret env vars marked sync:false in the Render dashboard
+# (or paste from DEPLOY.md). Tables already live on Supabase.
+
+services:
+  - type: web
+    name: beautystore
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    dockerBuildArgs:
+      VITE_API_BASE_URL: /api/v1
+      VITE_APP_NAME: BeautyStore
+      VITE_ENV: production
+      # Public Razorpay key (safe in client bundle)
+      VITE_RAZORPAY_KEY_ID: rzp_test_TIcAmzJH0zhOFI
+    envVars:
+      - key: APP_NAME
+        value: BeautyStore API
+      - key: APP_VERSION
+        value: "0.1.0"
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: UPLOAD_DIRECTORY
+        value: uploads
+      - key: FRONTEND_DIRECTORY
+        value: frontend_dist
+      - key: ALLOWED_HOSTS
+        value: "*"
+      - key: API_V1_PREFIX
+        value: /api/v1
+      - key: DOCS_URL
+        value: /api/docs
+      - key: REDOC_URL
+        value: /api/redoc
+      - key: OPENAPI_URL
+        value: /api/openapi.json
+      - key: PAYMENT_PROVIDER
+        value: razorpay
+      - key: PAYMENT_MODE
+        value: test
+      - key: PAYMENT_CURRENCY
+        value: INR
+      - key: RAZORPAY_KEY_ID
+        value: rzp_test_TIcAmzJH0zhOFI
+      # --- secrets: set once in Render Dashboard → Environment ---
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      # Optional overrides (Render also injects RENDER_EXTERNAL_URL automatically)
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

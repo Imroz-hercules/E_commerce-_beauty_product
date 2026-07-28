@@ -1,10 +1,13 @@
 """Application configuration via Pydantic Settings."""
 
+from __future__ import annotations
+
+import os
 from decimal import Decimal
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -30,6 +33,9 @@ class Settings(BaseSettings):
         "http://localhost:5173,http://127.0.0.1:5173,"
         "http://localhost:5176,http://127.0.0.1:5176"
     )
+    # Comma-separated hostnames for TrustedHostMiddleware in production.
+    # Use * to allow any host (typical on Render). ".onrender.com" allows all Render URLs.
+    allowed_hosts: str = "*"
 
     # Database
     database_url: str = "postgresql+psycopg://postgres:postgres@127.0.0.1:5435/beauty_shop"
@@ -97,10 +103,33 @@ class Settings(BaseSettings):
     def normalize_log_level(cls, value: str) -> str:
         return value.upper()
 
+    @model_validator(mode="after")
+    def apply_render_external_url(self) -> Settings:
+        """On Render, auto-wire FRONTEND_URL / CORS from RENDER_EXTERNAL_URL."""
+        render_url = (os.getenv("RENDER_EXTERNAL_URL") or "").rstrip("/")
+        if not render_url:
+            return self
+        origins = self.cors_origin_list
+        if render_url not in origins:
+            self.cors_origins = (
+                f"{self.cors_origins},{render_url}" if self.cors_origins.strip() else render_url
+            )
+        if "localhost" in self.frontend_url or "127.0.0.1" in self.frontend_url:
+            self.frontend_url = render_url
+        return self
+
     @property
     def cors_origin_list(self) -> list[str]:
         """Parse comma-separated CORS origins."""
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def allowed_host_list(self) -> list[str]:
+        """Parse ALLOWED_HOSTS; empty or * means skip TrustedHostMiddleware."""
+        raw = [h.strip() for h in self.allowed_hosts.split(",") if h.strip()]
+        if not raw or raw == ["*"]:
+            return []
+        return raw
 
     @property
     def is_production(self) -> bool:

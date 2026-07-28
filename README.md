@@ -36,3 +36,12 @@ Copy `.env.example` to `.env` and adjust values as needed.
 ```bash
 cp .env.example .env
 ```
+
+## Deploy (Render — one service)
+
+Frontend + API run on a **single port** via Docker. See [DEPLOY.md](./DEPLOY.md).
+
+```bash
+# Local image smoke-test
+docker build -t beautystore --build-arg VITE_RAZORPAY_KEY_ID=your_key .
+```

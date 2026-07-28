@@ -143,10 +143,11 @@ def create_app() -> FastAPI:
         cors_kwargs["allow_origin_regex"] = r"https?://(localhost|127\.0\.0\.1)(:\d+)?"
     application.add_middleware(CORSMiddleware, **cors_kwargs)
 
-    if settings.is_production:
+    # Production host check (skip when ALLOWED_HOSTS=* — default for Render).
+    if settings.is_production and settings.allowed_host_list:
         application.add_middleware(
             TrustedHostMiddleware,
-            allowed_hosts=["beautystore.local", "localhost", "127.0.0.1"],
+            allowed_hosts=settings.allowed_host_list,
         )
 
     register_exception_handlers(application)
