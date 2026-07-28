@@ -19,7 +19,7 @@ const productFormSchema = z
     brandId: z.string().min(1, 'Select a brand'),
     categoryId: z.string().min(1, 'Select a category'),
     description: z.string().min(5, 'Add a short description'),
-    shortDescription: z.string().optional().default(''),
+    shortDescription: z.string(),
     price: z.number().positive('Enter selling price'),
     mrp: z.number().min(0, 'Enter MRP'),
     discount: z.number().min(0).max(100),
@@ -155,7 +155,7 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
       return
     }
     const short =
-      data.shortDescription?.trim() ||
+      data.shortDescription.trim() ||
       data.description.trim().slice(0, 120)
     await onSubmit({
       ...data,
