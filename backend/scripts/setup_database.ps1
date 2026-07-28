@@ -1,4 +1,4 @@
-# BeautyStore — one-command database setup (Windows PowerShell)
+# BeautyStore - one-command database setup (Windows PowerShell)
 #
 # Prerequisites:
 #   1. PostgreSQL is installed and running
@@ -22,8 +22,9 @@ $VenvPython = Join-Path $BackendRoot ".venv\Scripts\python.exe"
 if (Test-Path $VenvPython) {
     $Python = $VenvPython
     Write-Host "Using venv: $VenvPython"
-} else {
-    Write-Host "No .venv found — using system python. Create one with:" -ForegroundColor Yellow
+}
+else {
+    Write-Host "No .venv found - using system python. Create one with:" -ForegroundColor Yellow
     Write-Host "  python -m venv .venv"
     Write-Host "  .\.venv\Scripts\Activate.ps1"
     Write-Host "  pip install -r requirements.txt"
@@ -34,14 +35,19 @@ $EnvExample = Join-Path $BackendRoot ".env.example"
 if (-not (Test-Path $EnvFile)) {
     if (Test-Path $EnvExample) {
         Copy-Item $EnvExample $EnvFile
-        Write-Host "Created .env from .env.example — edit DATABASE_URL before relying on defaults." -ForegroundColor Yellow
-    } else {
+        Write-Host "Created .env from .env.example - edit DATABASE_URL before relying on defaults." -ForegroundColor Yellow
+    }
+    else {
         throw "Missing .env and .env.example in $BackendRoot"
     }
 }
 
-& $Python -m pip install -q -r (Join-Path $BackendRoot "requirements.txt")
-if ($LASTEXITCODE -ne 0) { throw "pip install failed" }
+$Requirements = Join-Path $BackendRoot "requirements.txt"
+& $Python -m pip install -q -r $Requirements
+if ($LASTEXITCODE -ne 0) {
+    throw "pip install failed"
+}
 
-& $Python (Join-Path $BackendRoot "scripts\setup_database.py") @args
+$SetupPy = Join-Path $BackendRoot "scripts\setup_database.py"
+& $Python $SetupPy @args
 exit $LASTEXITCODE
