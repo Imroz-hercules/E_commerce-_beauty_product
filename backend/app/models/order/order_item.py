@@ -37,5 +37,12 @@ class OrderItem(BaseModel):
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
     unit_price: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
     line_total: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
+    gst_percent: Mapped[Decimal] = mapped_column(
+        Numeric(5, 2), default=Decimal("0"), server_default="0", nullable=False
+    )
+    hsn_code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    tax_amount: Mapped[Decimal] = mapped_column(
+        Numeric(12, 2), default=Decimal("0"), server_default="0", nullable=False
+    )
 
     order: Mapped[Order] = relationship(back_populates="items")

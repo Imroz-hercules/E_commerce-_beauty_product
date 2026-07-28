@@ -110,41 +110,49 @@ export const productService = {
   },
 
   async create(input: Omit<AdminProduct, 'id' | 'createdAt' | 'updatedAt' | 'slug'> & { slug?: string }) {
-    const { data } = await apiClient.post<ApiEnvelope<BackendProduct>>('/products', toCreateBody(input))
-    if (!data.success || !data.data) throw new Error(data.message || 'Create failed')
-    let product = mapAdminProduct(data.data)
+    try {
+      const { data } = await apiClient.post<ApiEnvelope<BackendProduct>>('/products', toCreateBody(input))
+      if (!data.success || !data.data) throw new Error(data.message || 'Create failed')
+      let product = mapAdminProduct(data.data)
 
-    // Ensure stock is applied even if older API ignores initial_stock
-    if (typeof input.stock === 'number' && input.stock >= 0) {
-      try {
-        const { data: stockData } = await apiClient.patch<ApiEnvelope<BackendProduct>>(
-          `/products/${product.id}/stock`,
-          {
-            quantity: input.stock,
-            low_stock_threshold: input.lowStockThreshold,
-          },
-        )
-        if (stockData.success && stockData.data) {
-          product = mapAdminProduct(stockData.data)
+      // Ensure stock is applied even if older API ignores initial_stock
+      if (typeof input.stock === 'number' && input.stock >= 0) {
+        try {
+          const { data: stockData } = await apiClient.patch<ApiEnvelope<BackendProduct>>(
+            `/products/${product.id}/stock`,
+            {
+              quantity: input.stock,
+              low_stock_threshold: input.lowStockThreshold,
+            },
+          )
+          if (stockData.success && stockData.data) {
+            product = mapAdminProduct(stockData.data)
+          }
+        } catch {
+          // keep created product if stock sync fails
         }
-      } catch {
-        // keep created product if stock sync fails
       }
-    }
 
-    for (const [index, url] of (input.images ?? []).entries()) {
-      if (!url || url === input.thumbnail) continue
-      try {
-        await apiClient.post(`/products/${product.id}/images`, {
-          image_url: url,
-          display_order: index,
-          is_thumbnail: false,
-        })
-      } catch {
-        // ignore image attach failures
+      for (const [index, url] of (input.images ?? []).entries()) {
+        if (!url || url === input.thumbnail) continue
+        try {
+          await apiClient.post(`/products/${product.id}/images`, {
+            image_url: url,
+            display_order: index,
+            is_thumbnail: false,
+          })
+        } catch {
+          // ignore image attach failures
+        }
       }
+      return product
+    } catch (error) {
+      const message =
+        error && typeof error === 'object' && 'response' in error
+          ? (error as { response?: { data?: { message?: string } } }).response?.data?.message
+          : undefined
+      throw new Error(message || (error instanceof Error ? error.message : 'Create failed'))
     }
-    return product
   },
 
   async update(id: string, patch: Partial<AdminProduct>) {

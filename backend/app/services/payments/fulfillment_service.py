@@ -96,8 +96,14 @@ class PaymentFulfillmentService(BaseService):
             )
             order.invoice_number = format_daily_number("INV", today, inv_seq)
 
-        self.inventory_commit.commit_sale(order, actor_id=actor_id)
-        self._clear_cart(order.customer_id, actor_id=actor_id)
+        sales_channel = getattr(order, "sales_channel", None)
+        channel_value = getattr(sales_channel, "value", sales_channel)
+        if channel_value in {"pos", "quick"}:
+            if channel_value == "pos":
+                self.inventory_commit.commit_pos_sale(order, actor_id=actor_id)
+        else:
+            self.inventory_commit.commit_sale(order, actor_id=actor_id)
+            self._clear_cart(order.customer_id, actor_id=actor_id)
 
         self.status_history.add(
             OrderStatusHistory(
@@ -128,13 +134,14 @@ class PaymentFulfillmentService(BaseService):
             )
         )
 
-        customer = self.customers.get_by_id(order.customer_id)
-        if customer is not None:
-            customer.total_orders = int(customer.total_orders or 0) + 1
-            customer.lifetime_spend = (
-                Decimal(str(customer.lifetime_spend or 0)) + Decimal(str(order.total))
-            ).quantize(Decimal("0.01"))
-            customer.updated_by = actor_id
+        if sales_channel not in ['pos', 'quick']:
+            customer = self.customers.get_by_id(order.customer_id)
+            if customer is not None:
+                customer.total_orders = int(customer.total_orders or 0) + 1
+                customer.lifetime_spend = (
+                    Decimal(str(customer.lifetime_spend or 0)) + Decimal(str(order.total))
+                ).quantize(Decimal("0.01"))
+                customer.updated_by = actor_id
 
         gst_meta = self._gst_meta(order)
         self._notify_confirmation(order, gst_meta, actor_id=actor_id)

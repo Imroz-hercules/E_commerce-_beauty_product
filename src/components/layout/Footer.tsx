@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { ExternalLink } from 'lucide-react'
 import {
   APP_NAME,
   FOOTER_BOTTOM_LINKS,
@@ -16,18 +15,21 @@ export function Footer() {
   const social = SOCIAL_LINKS
 
   return (
-    <footer className="mt-auto border-t border-border bg-surface">
-      <Container className="py-12">
-        <div className="grid gap-10 lg:grid-cols-12">
+    <footer className="mt-auto border-t border-border bg-background">
+      <Container className="py-14 sm:py-16 md:py-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-8 lg:col-span-4">
             <div>
-              <Link to={ROUTES.HOME} className="font-display text-lg font-semibold text-primary">
+              <Link
+                to={ROUTES.HOME}
+                className="font-display text-2xl font-medium tracking-[-0.02em] text-text"
+              >
                 {APP_NAME}
               </Link>
-              <p className="mt-3 max-w-sm text-sm text-text-muted">
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-muted">
                 {STORE_CONTACT.aboutDescription}
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
                 {social.map((item) => (
                   <a
                     key={item.label}
@@ -35,9 +37,8 @@ export function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={item.label}
-                    className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-text-muted transition-colors hover:bg-gray-100 hover:text-primary"
+                    className="text-[11px] font-medium tracking-[0.14em] text-text-muted uppercase transition-opacity hover:opacity-60"
                   >
-                    <ExternalLink className="h-3.5 w-3.5" />
                     {item.label}
                   </a>
                 ))}
@@ -46,16 +47,18 @@ export function Footer() {
             <Newsletter variant="footer" />
           </div>
 
-          <div className="grid grid-cols-2 gap-8 min-[480px]:grid-cols-2 md:grid-cols-4 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:col-span-8">
             {FOOTER_SECTIONS.map((section) => (
               <div key={section.title}>
-                <h3 className="font-display text-sm font-semibold text-text">{section.title}</h3>
-                <ul className="mt-3 space-y-2">
+                <h3 className="text-[11px] font-medium tracking-[0.16em] text-text-muted uppercase">
+                  {section.title}
+                </h3>
+                <ul className="mt-4 space-y-2.5">
                   {section.links.map((link) => (
                     <li key={`${section.title}-${link.label}`}>
                       <Link
                         to={link.href}
-                        className="text-sm text-text-muted transition-colors hover:text-primary"
+                        className="text-sm text-text/80 transition-opacity hover:opacity-60"
                       >
                         {link.label}
                       </Link>
@@ -68,14 +71,14 @@ export function Footer() {
         </div>
       </Container>
 
-      <div className="border-t border-border">
-        <Container className="flex flex-col items-center justify-between gap-3 py-4 text-sm text-text-muted sm:flex-row">
+      <div className="border-t border-border/80">
+        <Container className="flex flex-col items-center justify-between gap-3 py-5 text-center text-[11px] tracking-wide text-text-muted sm:flex-row sm:text-left">
           <p>
             © {new Date().getFullYear()} {copyright}
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
             {FOOTER_BOTTOM_LINKS.map((link) => (
-              <Link key={link.href} to={link.href} className="transition-colors hover:text-primary">
+              <Link key={link.href} to={link.href} className="transition-opacity hover:opacity-60">
                 {link.label}
               </Link>
             ))}

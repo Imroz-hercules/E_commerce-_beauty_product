@@ -9,46 +9,46 @@ import type {
 
 export const ANNOUNCEMENT: AnnouncementData = {
   shipping: 'Free shipping on orders over $50',
-  offer: 'Summer Glow · Flat 30% OFF selected sets',
+  offer: 'Summer sale — 30% off selected sets',
   support: 'Support +1 (555) 010-2030',
 }
 
 export const HOME_HEROES: HeroSlide[] = [
   {
     id: 'hero-1',
-    heading: 'Beauty that feels like ceremony',
-    description: 'Curated skincare, color, and scent for rituals worth slowing down for.',
-    ctaLabel: 'Shop the edit',
+    heading: 'Beauty that feels good',
+    description: 'Skincare and makeup chosen for everyday use.',
+    ctaLabel: 'Shop now',
     ctaHref: '/products',
     image:
-      'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1400&q=75',
+      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1600&q=80',
   },
   {
     id: 'hero-2',
-    heading: 'Soft color. Strong presence.',
-    description: 'Discover pigments and finishes designed for luminous everyday wear.',
-    ctaLabel: 'Explore makeup',
+    heading: 'Makeup for every day',
+    description: 'Easy color and soft finishes you can wear anytime.',
+    ctaLabel: 'Shop now',
     ctaHref: '/categories',
     image:
-      'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1400&q=75',
+      'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1600&q=80',
   },
   {
     id: 'hero-3',
-    heading: 'Scent that lingers',
-    description: 'Fragrances composed for warmth, clarity, and quiet confidence.',
-    ctaLabel: 'Browse perfume',
+    heading: 'Find your scent',
+    description: 'Simple, lasting fragrances for day and night.',
+    ctaLabel: 'Shop now',
     ctaHref: '/products',
     image:
-      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1400&q=75',
+      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1600&q=80',
   },
 ]
 
 export const HOME_OFFER: OfferBannerData = {
   id: 'offer-summer',
-  eyebrow: 'Limited season',
+  eyebrow: 'Limited time',
   title: 'Summer Sale',
-  subtitle: 'Flat 30% OFF',
-  description: 'Selected skincare sets and glow essentials — while stocks last.',
+  subtitle: '30% off',
+  description: 'Save on selected skincare sets and essentials while stocks last.',
   ctaLabel: 'Shop offers',
   ctaHref: '/products',
   image:
@@ -58,24 +58,24 @@ export const HOME_OFFER: OfferBannerData = {
 export const HOME_COLLECTIONS: Collection[] = [
   {
     id: 'col-glow',
-    title: 'Glow Edit',
-    description: 'Skin that looks lit from within.',
+    title: 'Skincare',
+    description: 'Products for healthy, glowing skin.',
     image:
       'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80',
     href: '/products',
   },
   {
     id: 'col-color',
-    title: 'Color Ritual',
-    description: 'Pigments for everyday presence.',
+    title: 'Makeup',
+    description: 'Everyday color for lips, eyes, and face.',
     image:
       'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80',
     href: '/categories',
   },
   {
     id: 'col-scent',
-    title: 'Scent Stories',
-    description: 'Fragrance for quiet confidence.',
+    title: 'Fragrance',
+    description: 'Light scents for work, home, and evenings.',
     image:
       'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80',
     href: '/products',
@@ -89,7 +89,7 @@ export const HOME_TESTIMONIALS: Testimonial[] = [
     photo:
       'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
     rating: 5,
-    review: 'The textures feel considered — my shelf finally looks like a ritual, not clutter.',
+    review: 'Great products and easy to use. My skincare shelf finally feels organised.',
   },
   {
     id: 't2',
@@ -97,7 +97,7 @@ export const HOME_TESTIMONIALS: Testimonial[] = [
     photo:
       'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80',
     rating: 5,
-    review: 'Shipping was careful and the products smell exquisite. Already reordering.',
+    review: 'Fast delivery and the products smell wonderful. I already ordered again.',
   },
   {
     id: 't3',
@@ -105,7 +105,7 @@ export const HOME_TESTIMONIALS: Testimonial[] = [
     photo:
       'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
     rating: 4,
-    review: 'Love the curation. Every piece feels premium without being loud.',
+    review: 'Nice quality without being too expensive. Everything feels premium.',
   },
 ]
 
@@ -114,7 +114,7 @@ export const HOME_INSTAGRAM: InstagramItem[] = [
     id: 'ig1',
     image:
       'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80',
-    alt: 'Beauty flatlay',
+    alt: 'Beauty products',
     href: 'https://instagram.com',
   },
   {
@@ -142,7 +142,7 @@ export const HOME_INSTAGRAM: InstagramItem[] = [
     id: 'ig5',
     image:
       'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80',
-    alt: 'Glow',
+    alt: 'Glow products',
     href: 'https://instagram.com',
   },
   {
@@ -159,6 +159,6 @@ export const STORE_CONTACT = {
   phone: '+1 (555) 010-2030',
   address: '123 Glow Avenue, Suite 100',
   aboutTitle: 'About BeautyStore',
-  aboutDescription: 'Curated beauty products for everyday rituals.',
+  aboutDescription: 'Quality beauty products for everyday skincare, makeup, and fragrance.',
   copyright: 'BeautyStore. All rights reserved.',
 }

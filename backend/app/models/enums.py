@@ -131,3 +131,25 @@ class EmailTemplateKey(StrEnum):
     PASSWORD_RESET = "password_reset"
     WELCOME = "welcome"
     INVOICE = "invoice"
+
+
+class OrderType(StrEnum):
+    PRODUCT = "product"
+    QUICK_PAYMENT = "quick_payment"
+
+
+class SalesChannel(StrEnum):
+    ONLINE = "online"
+    POS = "pos"
+    QUICK = "quick"
+
+
+class PaymentMode(StrEnum):
+    CASH = "cash"
+    UPI = "upi"
+
+
+class SalesReturnStatus(StrEnum):
+    PENDING = "pending"
+    COMPLETED = "completed"
+    CANCELLED = "cancelled"

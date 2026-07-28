@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BeautyStore - Ethereal Essence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {background: "#fbf9f8", "on-secondary-fixed": "#1c1c19", "primary-fixed": "#e5e2e1", tertiary: "#000000", "tertiary-container": "#2d1509", primary: "#000000", "tertiary-fixed-dim": "#eabdaa", "on-primary-container": "#858383", "on-primary-fixed": "#1c1b1b", "on-error": "#ffffff", "surface-tint": "#5f5e5e", "inverse-primary": "#c8c6c5", "outline-variant": "#c4c7c7", "surface-dim": "#dbdad9", "on-tertiary-fixed": "#2d1509", "surface-bright": "#fbf9f8", "on-tertiary-container": "#a27b6a", "on-secondary": "#ffffff", "on-tertiary": "#ffffff", "error-container": "#ffdad6", surface: "#fbf9f8", "on-tertiary-fixed-variant": "#5f3f31", "on-primary-fixed-variant": "#474746", "surface-variant": "#e4e2e2", "surface-container-high": "#e9e8e7", "surface-container": "#efeded", "on-surface": "#1b1c1c", "on-surface-variant": "#444748", "secondary-fixed-dim": "#c8c6c2", "tertiary-fixed": "#ffdbcc", "inverse-surface": "#303031", error: "#ba1a1a", "on-primary": "#ffffff", "secondary-container": "#e5e2dd", outline: "#747878", "surface-container-highest": "#e4e2e2", "inverse-on-surface": "#f2f0f0", "on-secondary-container": "#656461", "primary-fixed-dim": "#c8c6c5", "on-error-container": "#93000a", "on-secondary-fixed-variant": "#474743", secondary: "#5f5e5b", "on-background": "#1b1c1c", "primary-container": "#1c1b1b", "secondary-fixed": "#e5e2dd", "surface-container-low": "#f5f3f3", "surface-container-lowest": "#ffffff"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {gutter: "24px", unit: "4px", "margin-mobile": "20px", "section-gap": "120px", "margin-desktop": "80px"}, fontFamily: {"display-lg": ["Playfair Display"], "headline-lg": ["Playfair Display"], "body-md": ["Hanken Grotesk"], "headline-lg-mobile": ["Playfair Display"], "label-md": ["Hanken Grotesk"], "label-sm": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"], "headline-md": ["Playfair Display"], headline: ["Playfair Display"], display: ["Playfair Display"], body: ["Hanken Grotesk"], label: ["Hanken Grotesk"]}, fontSize: {"display-lg": ["64px", {lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "600"}], "headline-lg": ["48px", {lineHeight: "1.2", fontWeight: "500"}], "body-md": ["16px", {lineHeight: "1.6", fontWeight: "400"}], "headline-lg-mobile": ["32px", {lineHeight: "1.2", fontWeight: "500"}], "label-md": ["14px", {lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "1.2", fontWeight: "500"}], "body-lg": ["18px", {lineHeight: "1.6", fontWeight: "400"}], "headline-md": ["24px", {lineHeight: "1.3", fontWeight: "500"}]}}}};</script>
+<style>
+        .whisper-shadow {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-tertiary-fixed-dim selection:text-tertiary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6">
+<div class="hidden md:flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="#">Shop All</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="#">Collections</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="#">The Ritual</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="#">Heritage</a>
+</div>
+<a class="text-headline-md font-headline-md font-semibold tracking-tight text-primary" href="#">BeautyStore</a>
+<div class="flex items-center gap-6">
+<!-- Search on Right (Implicitly handled by hiding actual search bar for minimal look, keeping icons) -->
+<button class="text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-70 scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">search</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-70 scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">favorite</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-70 scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">shopping_bag</span>
+</button>
+<button class="hidden md:block text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-70 scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center pt-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="object-cover w-full h-full opacity-90 scale-105 transform origin-center transition-transform duration-[10s] ease-out hover:scale-100" data-alt="A luxurious, high-end editorial close-up of premium cosmetic tools and skincare bottles arranged artfully on a smooth marble surface. Soft, diffused, warm natural lighting creates gentle highlights and a sophisticated, airy, minimalist aesthetic. Colors are subtle beiges, soft creams, and muted rose gold accents, reflecting quiet luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvQEZ0qxSto5aHe-g6I0IfwbydW1sZKGOKISBpQQzIzWdY9uJJ4AxPYvDWOmQ8sAa74rpJV5xoXi2PhlKleWGpKdyg9bQvr6izThmAVYXys6uuvnu6ajSgvA2yQWVN9q4zdm5X98j2nnFZnmh8BlCAc0jeIanUi5fs7eV7kbt9-QnvwYyCc7Ie-DgGVJgW4pGs52A30RQAJcLDNXtOTRVU1Di6I2dcC55lheJjA2xjjZoccYwkOpd-UnDsXd1txlYXFhzNTkmsd5Ni"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-background/20"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop flex flex-col items-center">
+<h1 class="text-headline-lg-mobile md:text-display-lg font-display-lg text-primary mb-6 max-w-4xl tracking-tight leading-tight mix-blend-multiply">Ethereal Essence</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-10 max-w-lg">Discover curated perfection. Minimalist luxury crafted for your skin's unique narrative.</p>
+<a class="inline-flex items-center justify-center px-8 py-4 bg-tertiary text-on-tertiary text-label-md font-label-md rounded hover:bg-tertiary-container transition-colors duration-300 tracking-wider" href="#shop">
+                    Shop the Collection
+                </a>
+</div>
+</section>
+<!-- Best Sellers Grid -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-bright" id="shop">
+<div class="flex flex-col items-center mb-16 text-center">
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary mb-4">Curated Signatures</h2>
+<div class="w-12 h-[1px] bg-outline-variant"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter max-w-7xl mx-auto">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-variant mb-6 rounded-sm">
+<img class="object-cover w-full h-full transform transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist photograph of a sleek glass serum bottle with a rose gold dropper, resting on a textured linen fabric. The lighting is soft and directional, casting gentle shadows. The color palette features neutral creams and soft pinks, evoking high-end, clean beauty." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmJux3-KEBoCjpitoRp4GBHES1541tsIi3lF2mLKNolNa2igEODT-euXQ6512jUYTvcoeFdAQ_xMZyXbGb8zPc0RlVQZA6C9CXN4oew-9v8w9RtgoZD8oDTnziBzBWLeM_xNUW5Ui7-Yo9-dg4cdi0xvf-Kg9TN4xsW1F5gx8VmjvLzyZCtFW3MotYVkv_uGKHJgY4oS4TNlumUDNKoAGfltYERsJUdmYqy3PWKMJQLMRugwLiFkXN_XvD_m0xSJJ8C7NXjJecdmPf"/>
+<div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500"></div>
+</div>
+<div class="text-center">
+<h3 class="text-label-md font-label-md text-primary mb-1">Radiance Elixir</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">$125</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer pt-0 md:pt-12">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-variant mb-6 rounded-sm">
+<img class="object-cover w-full h-full transform transition-transform duration-700 group-hover:scale-105" data-alt="Close-up of a perfectly smooth, sculpted face cream jar in matte white ceramic, set against a pale beige background with a delicate shadow of a botanical leaf. The aesthetic is extremely clean, minimalist, and luxurious, emphasizing purity and high-quality ingredients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk8HOzBh2xG66YqMCj9QgLKMkQweHaS5FM7mpD-ErXOfzls0Ql_RsDmd4RhS3wMCqUQujxLHvcAVWmry1WEM-x26dNeZNaUZ7iYaWBr5LsjV-6eO90iFcUFYQ8wJUv0Jfv5mgRNBApfrZ6mO0FfYredtjANkZne18LLBKNdENk5EBqmSy1UiSsKMOIL_Gw1nG1CbeaQNnCLhyZWPuo84CS05naJi50vt73cEBopfdfZuLx9Un6Rw0_tq-q17bcauE44KTSYjQybcD0"/>
+<div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500"></div>
+</div>
+<div class="text-center">
+<h3 class="text-label-md font-label-md text-primary mb-1">Velvet Contour</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">$85</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-variant mb-6 rounded-sm">
+<img class="object-cover w-full h-full transform transition-transform duration-700 group-hover:scale-105" data-alt="Artistic flat lay of premium makeup brushes with deep charcoal wooden handles and soft, cruelty-free bristles. They are arranged precisely on a subtly textured off-white stone surface. Lighting is soft studio lighting, creating a professional, upscale, and minimalist beauty brand feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDwHRNUFx_vQ29g8qrs0LKNW45m6KWKgnzdm4SBCAPAKNUopiPaDK32kMA-isly7XSVNJXGASUS7r5S3Z-lCyfeJXOy1zNlbLGizsS5QSW50udX8eD7r8wQsHmDFGatjMJAJfyw8vS6N-qYyPGiHX_4tJLsHrwX8m0Tp9YnkS5xvrNTsYj_CW0V0ru94vRvyGt48lw1XgBb91M_TI3L7jsYM0JpCB9bOPZlMHczUjhGqZE8V81MRnL2oTvlpu2B3_DBSv5ekBtufI2"/>
+<div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500"></div>
+</div>
+<div class="text-center">
+<h3 class="text-label-md font-label-md text-primary mb-1">Precision Set</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">$150</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer pt-0 md:pt-12">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-variant mb-6 rounded-sm">
+<img class="object-cover w-full h-full transform transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist composition of a sheer lip tint in a heavy glass tube, casting a soft rosy shadow on a pristine white background. The image is bright, high-key, and focuses on the luxurious texture of the product and the elegance of its simple packaging." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM5_mHoQWEoQdIC-tE1P8XObpk1B1Ro4iIVc9bH1SmAmpFhnDxPFlde0KtsvQjv24dAjz3uoVaQhZ0Hxr407HB3cnPYnmOMcaJOSEXPY4tIwRimPh3Y2DqTMKA3EBR2seTDC3c_RHcuDpTlsrS5p4HIZAJYHtdpIAVC5oETxdb20bMTwBVtZ3B7ShXh8QZXgFH8rRtyCRFABlyz2cMm38Bdv-NFzFn_nOYJk5tdwQsb-uNvGOrdozOmT-txkdhZg11isVLDBdnAckh"/>
+<div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500"></div>
+</div>
+<div class="text-center">
+<h3 class="text-label-md font-label-md text-primary mb-1">Blush Veil</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">$45</p>
+</div>
+</div>
+</div>
+<div class="mt-16 text-center">
+<a class="inline-block border-b border-tertiary text-tertiary text-label-md font-label-md pb-1 hover:text-tertiary-container hover:border-tertiary-container transition-colors duration-300" href="#">View Full Collection</a>
+</div>
+</section>
+<!-- Brand Story -->
+<section class="py-section-gap bg-surface-container-low px-margin-mobile md:px-margin-desktop border-y border-outline-variant/30">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16 md:gap-24">
+<div class="w-full md:w-1/2">
+<div class="relative aspect-[4/5] overflow-hidden rounded-sm whisper-shadow">
+<img class="object-cover w-full h-full" data-alt="Editorial portrait style close up of natural ingredients like crushed rose petals and pale pink clay merging with a smooth cream texture. The lighting is soft and moody, creating a sense of intimacy and high-end botanical luxury. Neutral, earthy tones dominate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0eERxP_YWk418VVEAd4zGSJVXQCAL7RumxNfGqv_GC_Y5NBJ55gME16n5SSY2muCQ2yWNrAtapi06CTo0p4WCkiZ-EoHzndAO8c6GeKGGAWQZBarfZl2YPS3BKb_rdUNtnXD2a6sozsvWPW76fzo8TPYjLpVguuX7FKfyCygOYGvpuynogeqUSMbhWtKJhyu2ifmHzTO66PCHC2o5G5nIp5aC_n-scCjg3C1j1n-6ifXYwXqn6WVlaGGh1t_oj7MRvKppzk0TaEw-"/>
+</div>
+</div>
+<div class="w-full md:w-1/2 flex flex-col items-start text-left">
+<span class="text-label-sm font-label-sm text-on-surface-variant mb-4 tracking-widest uppercase">The Heritage</span>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary mb-6">Crafted Beauty.</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-8 leading-relaxed max-w-md">
+                        We believe in the power of intention. Every formulation is a delicate balance of potent botanicals and clinical precision, designed not to mask, but to elevate your natural essence. Experience luxury that respects the integrity of your skin.
+                    </p>
+<a class="inline-flex items-center gap-2 text-label-md font-label-md text-tertiary hover:text-tertiary-container transition-colors duration-300" href="#">
+                        Discover Our Ingredients 
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'wght' 300;">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-surface border-t border-outline-variant flex flex-col items-center gap-8 px-margin-desktop text-center">
+<div class="text-headline-md font-headline-md text-primary">BeautyStore</div>
+<nav class="flex flex-wrap justify-center gap-6 md:gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Sustainability</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Shipping &amp; Returns</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Store Locator</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Contact</a>
+</nav>
+<div class="text-body-md font-body-md text-on-surface-variant mt-4 text-sm">
+            © 2024 BeautyStore. All rights reserved. Crafted for the discerning.
+        </div>
+</footer>
+</body></html>

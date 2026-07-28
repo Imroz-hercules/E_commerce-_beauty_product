@@ -57,6 +57,11 @@ export const ROUTES = {
   ADMIN_USERS: '/admin/users',
   ADMIN_ROLES: '/admin/roles',
   ADMIN_PERMISSIONS: '/admin/permissions',
+  ADMIN_BILLING: '/admin/billing',
+  ADMIN_BILLING_POS: '/admin/billing/pos',
+  ADMIN_BILLING_QUICK: '/admin/billing/quick',
+  ADMIN_BILLING_HISTORY: '/admin/billing/history',
+  ADMIN_BILLING_RETURNS: '/admin/billing/returns',
 } as const
 
 export function adminProductEditPath(id: string): string {

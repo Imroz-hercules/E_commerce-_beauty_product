@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 venv/
 .env
+frontend_dist/
 uploads/
 .pytest_cache/
 .ruff_cache/

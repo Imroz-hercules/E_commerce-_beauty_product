@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from app.api.v1.analytics import analytics_router
 from app.api.v1.auth.router import router as auth_router
+from app.api.v1.billing import billing_router
 from app.api.v1.catalog import (
     brands_router,
     categories_router,
@@ -48,6 +49,7 @@ api_router.include_router(wishlist_router)
 api_router.include_router(cart_router)
 api_router.include_router(orders_router)
 api_router.include_router(payments_router)
+api_router.include_router(billing_router)
 api_router.include_router(reviews_router)
 api_router.include_router(coupons_router)
 api_router.include_router(banners_router)

@@ -11,11 +11,10 @@ export interface AdminNavGroup {
 }
 
 export const MAIN_NAVIGATION: NavItem[] = [
-  { label: 'Home', href: ROUTES.HOME },
-  { label: 'Products', href: ROUTES.PRODUCTS },
+  { label: 'Shop All', href: ROUTES.PRODUCTS },
   { label: 'Categories', href: ROUTES.CATEGORIES },
-  { label: 'About', href: ROUTES.ABOUT },
-  { label: 'Contact', href: ROUTES.CONTACT },
+  { label: 'About Us', href: ROUTES.ABOUT },
+  { label: 'Contact Us', href: ROUTES.CONTACT },
 ]
 
 /** Flat list kept for backwards compatibility */
@@ -41,6 +40,15 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   {
     label: 'Overview',
     items: [{ label: 'Dashboard', href: ROUTES.ADMIN_DASHBOARD }],
+  },
+  {
+    label: 'Sales',
+    items: [
+      { label: 'POS Billing', href: ROUTES.ADMIN_BILLING_POS },
+      { label: 'Quick Payment', href: ROUTES.ADMIN_BILLING_QUICK },
+      { label: 'Sales History', href: ROUTES.ADMIN_BILLING_HISTORY },
+      { label: 'Returns', href: ROUTES.ADMIN_BILLING_RETURNS },
+    ],
   },
   {
     label: 'Catalog',

@@ -20,12 +20,12 @@ export function AdminPage({
   className,
 }: AdminPageProps) {
   return (
-    <div className={cn('space-y-6', className)}>
-      <header className="space-y-3">
+    <div className={cn('min-w-0 space-y-4 sm:space-y-6', className)}>
+      <header className="space-y-3 print:hidden">
         {breadcrumbs && breadcrumbs.length > 0 ? <Breadcrumb items={breadcrumbs} /> : null}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h1 className="font-display text-2xl font-semibold tracking-tight text-text md:text-3xl">
+          <div className="min-w-0">
+            <h1 className="font-display text-xl font-semibold tracking-tight text-text sm:text-2xl md:text-3xl">
               {title}
             </h1>
             {description ? <p className="mt-1 max-w-2xl text-sm text-text-muted">{description}</p> : null}
@@ -33,7 +33,7 @@ export function AdminPage({
           {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
         </div>
       </header>
-      {children}
+      <div className="min-w-0">{children}</div>
     </div>
   )
 }

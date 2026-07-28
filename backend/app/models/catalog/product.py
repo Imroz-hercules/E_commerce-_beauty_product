@@ -44,6 +44,7 @@ class Product(BaseModel):
         Index("idx_products_status", "status"),
         Index("idx_products_created_at", "created_at"),
         Index("idx_products_sku", "sku"),
+        Index("idx_products_barcode", "barcode"),
     )
 
     name: Mapped[str] = mapped_column(String(255), nullable=False)
@@ -59,6 +60,8 @@ class Product(BaseModel):
     gst_percent: Mapped[Decimal] = mapped_column(
         Numeric(5, 2), default=Decimal("18"), server_default="18", nullable=False
     )
+    hsn_code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    barcode: Mapped[str | None] = mapped_column(String(100), nullable=True)
     thumbnail_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     tags: Mapped[list[str] | None] = mapped_column(ARRAY(String), nullable=True)
     status: Mapped[ProductStatus] = mapped_column(

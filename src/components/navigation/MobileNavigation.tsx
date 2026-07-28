@@ -14,7 +14,7 @@ interface MobileNavigationProps {
 
 export function MobileNavigation({ items, onNavigate }: MobileNavigationProps) {
   return (
-    <nav className="flex flex-col gap-1" aria-label="Mobile">
+    <nav className="flex flex-col" aria-label="Mobile">
       {items.map((item) => (
         <NavLink
           key={item.href}
@@ -23,28 +23,14 @@ export function MobileNavigation({ items, onNavigate }: MobileNavigationProps) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'rounded-md px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-gray-100 hover:text-primary',
-              isActive && 'bg-primary-light text-primary-dark',
+              'border-b border-border/60 py-3.5 text-[12px] font-medium tracking-[0.14em] text-text-muted uppercase transition-colors hover:text-text',
+              isActive && 'text-text',
             )
           }
         >
           {item.label}
         </NavLink>
       ))}
-      <NavLink
-        to={ROUTES.WISHLIST}
-        onClick={onNavigate}
-        className="rounded-md px-3 py-2 text-sm font-medium text-text-muted hover:bg-gray-100"
-      >
-        Wishlist
-      </NavLink>
-      <NavLink
-        to={ROUTES.LOGIN}
-        onClick={onNavigate}
-        className="rounded-md px-3 py-2 text-sm font-medium text-text-muted hover:bg-gray-100"
-      >
-        Sign in
-      </NavLink>
     </nav>
   )
 }
