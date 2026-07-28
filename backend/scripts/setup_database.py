@@ -15,7 +15,7 @@ Optional flags:
 Environment (from .env or process env):
 
     DATABASE_URL          Required — e.g. postgresql+psycopg://user:pass@127.0.0.1:5432/beauty_shop
-    ADMIN_EMAIL           Default: admin@beautystore.local
+    ADMIN_EMAIL           Default: admin@example.com
     ADMIN_PASSWORD        Default: Admin@12345  (must meet password policy)
     ADMIN_FIRST_NAME      Default: Admin
     ADMIN_LAST_NAME       Default: User
@@ -145,7 +145,7 @@ def ensure_admin(*, reset_password: bool) -> None:
     from app.models.enums import UserStatus
     from app.security.password import hash_password, validate_password_strength
 
-    email = os.getenv("ADMIN_EMAIL", "admin@beautystore.local").strip().lower()
+    email = os.getenv("ADMIN_EMAIL", "admin@example.com").strip().lower()
     password = os.getenv("ADMIN_PASSWORD", "Admin@12345")
     first_name = os.getenv("ADMIN_FIRST_NAME", "Admin").strip() or "Admin"
     last_name = os.getenv("ADMIN_LAST_NAME", "User").strip() or "User"

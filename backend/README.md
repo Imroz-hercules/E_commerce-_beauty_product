@@ -116,8 +116,8 @@ Default admin (override in `.env`):
 
 | Field | Default |
 |-------|---------|
-| Email | `admin@beautystore.local` |
-| Password | `Admin@12345` |
+| Email | `admin@example.com` (override with `ADMIN_EMAIL` in `.env`) |
+| Password | `Admin@12345` (override with `ADMIN_PASSWORD` in `.env`) |
 
 Reset admin password later:
 
