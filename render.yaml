@@ -14,13 +14,16 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health
-    dockerBuildArgs:
-      VITE_API_BASE_URL: /api/v1
-      VITE_APP_NAME: BeautyStore
-      VITE_ENV: production
-      # Public Razorpay key (safe in client bundle)
-      VITE_RAZORPAY_KEY_ID: rzp_test_TIcAmzJH0zhOFI
     envVars:
+      # Vite build args (Render passes envVars as Docker ARGs during image build)
+      - key: VITE_API_BASE_URL
+        value: /api/v1
+      - key: VITE_APP_NAME
+        value: BeautyStore
+      - key: VITE_ENV
+        value: production
+      - key: VITE_RAZORPAY_KEY_ID
+        value: rzp_test_TIcAmzJH0zhOFI
       - key: APP_NAME
         value: BeautyStore API
       - key: APP_VERSION

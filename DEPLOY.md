@@ -11,7 +11,7 @@ Include `Dockerfile`, `render.yaml`, and the latest backend code.
 **Option A — Blueprint (easiest)**  
 1. [Render Dashboard](https://dashboard.render.com) → **New** → **Blueprint**  
 2. Select `E_commerce-_beauty_product`  
-3. Apply `render.yaml`  
+3. Apply `render.yaml` (Vite keys live under `envVars`; Render passes them as Docker build args)  
 4. When prompted, fill **secret** env vars (below)
 
 **Option B — Web Service manually**  
