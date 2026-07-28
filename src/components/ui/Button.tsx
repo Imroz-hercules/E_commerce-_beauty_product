@@ -18,15 +18,15 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-white hover:bg-primary-hover focus-visible:ring-primary',
   secondary: 'bg-secondary text-white hover:bg-secondary-hover focus-visible:ring-secondary',
   outline:
-    'border border-border bg-transparent text-text hover:bg-gray-100 focus-visible:ring-primary',
+    'border border-text/20 bg-transparent text-text hover:border-text hover:bg-text hover:text-white focus-visible:ring-primary',
   ghost: 'bg-transparent text-text hover:bg-gray-100 focus-visible:ring-primary',
   danger: 'bg-danger text-white hover:opacity-90 focus-visible:ring-danger',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-sm',
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-12 px-6 text-base',
+  sm: 'h-9 px-4 text-xs tracking-[0.14em] uppercase',
+  md: 'h-11 px-6 text-xs tracking-[0.16em] uppercase',
+  lg: 'h-12 px-8 text-xs tracking-[0.18em] uppercase sm:px-10',
 }
 
 export function Button({
@@ -47,7 +47,7 @@ export function Button({
       type={type}
       disabled={disabled || isLoading}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-[background-color,opacity,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex items-center justify-center gap-2 rounded-none font-medium transition-[background-color,opacity,transform,border-color,color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
         variantClasses[variant],
         sizeClasses[size],
         fullWidth && 'w-full',

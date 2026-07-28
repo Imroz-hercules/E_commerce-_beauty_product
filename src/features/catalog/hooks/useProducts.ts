@@ -3,6 +3,8 @@ import { catalogApi, mapReview, type ProductListParams } from '@/api/catalog'
 import { marketingApi } from '@/api/marketing'
 import { QUERY_KEYS } from '@/api/queryKeys'
 
+const HOME_STALE_MS = 5 * 60_000
+
 export function useProducts(params?: ProductListParams) {
   return useQuery({
     queryKey: QUERY_KEYS.catalog.products(params),
@@ -10,10 +12,14 @@ export function useProducts(params?: ProductListParams) {
   })
 }
 
-export function useShopProducts(params?: ProductListParams) {
+export function useShopProducts(
+  params?: ProductListParams,
+  options?: { enabled?: boolean },
+) {
   return useQuery({
     queryKey: QUERY_KEYS.catalog.shop(params),
     queryFn: () => catalogApi.shop(params),
+    enabled: options?.enabled ?? true,
   })
 }
 
@@ -45,6 +51,7 @@ export function useCategories(params?: { page?: number; page_size?: number; acti
   return useQuery({
     queryKey: QUERY_KEYS.catalog.categories(params),
     queryFn: () => catalogApi.listCategories(params),
+    staleTime: HOME_STALE_MS,
   })
 }
 
@@ -52,6 +59,7 @@ export function useBrands(params?: { page?: number; page_size?: number; active_o
   return useQuery({
     queryKey: QUERY_KEYS.catalog.brands(params),
     queryFn: () => catalogApi.listBrands(params),
+    staleTime: HOME_STALE_MS,
   })
 }
 
@@ -59,6 +67,7 @@ export function useHomeFeatured(limit = 8) {
   return useQuery({
     queryKey: QUERY_KEYS.catalog.homeFeatured,
     queryFn: () => catalogApi.homeFeatured(limit),
+    staleTime: HOME_STALE_MS,
   })
 }
 
@@ -66,6 +75,7 @@ export function useHomeBestsellers(limit = 8) {
   return useQuery({
     queryKey: QUERY_KEYS.catalog.homeBestsellers,
     queryFn: () => catalogApi.homeBestsellers(limit),
+    staleTime: HOME_STALE_MS,
   })
 }
 
@@ -73,6 +83,7 @@ export function useHomeTrending(limit = 8) {
   return useQuery({
     queryKey: QUERY_KEYS.catalog.homeTrending,
     queryFn: () => catalogApi.homeTrending(limit),
+    staleTime: HOME_STALE_MS,
   })
 }
 
@@ -80,6 +91,7 @@ export function useHomeNewArrivals(limit = 8) {
   return useQuery({
     queryKey: QUERY_KEYS.catalog.homeNewArrivals,
     queryFn: () => catalogApi.homeNewArrivals(limit),
+    staleTime: HOME_STALE_MS,
   })
 }
 
@@ -90,6 +102,7 @@ export function useHomeBanners() {
       const banners = await catalogApi.listBanners()
       return banners
     },
+    staleTime: HOME_STALE_MS,
   })
 }
 

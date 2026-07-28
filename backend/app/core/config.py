@@ -24,9 +24,12 @@ class Settings(BaseSettings):
     app_env: Literal["development", "staging", "production", "test"] = "development"
     debug: bool = False
 
-    # Frontend / CORS
+    # Frontend / CORS (dev also allows any localhost port via allow_origin_regex)
     frontend_url: str = "http://localhost:5173"
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:5176,http://127.0.0.1:5176"
+    )
 
     # Database
     database_url: str = "postgresql+psycopg://postgres:postgres@127.0.0.1:5435/beauty_shop"
@@ -39,6 +42,8 @@ class Settings(BaseSettings):
 
     # Storage
     upload_directory: str = "uploads"
+    # Built Vite UI (optional). Relative paths are resolved from backend root.
+    frontend_directory: str = "frontend_dist"
 
     # Logging
     log_level: str = "INFO"

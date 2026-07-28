@@ -2,11 +2,13 @@
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.v1.router import api_router
@@ -24,16 +26,76 @@ from app.utils import ensure_directory
 
 logger = get_logger(__name__)
 
+_API_PREFIXES = (
+    "api",
+    "uploads",
+    "health",
+    "version",
+    "docs",
+    "redoc",
+    "openapi.json",
+)
+
+
+def _backend_root() -> Path:
+    return Path(__file__).resolve().parents[1]
+
 
 def _uploads_directory() -> str:
     """Absolute uploads path so StaticFiles works regardless of process CWD."""
-    from pathlib import Path
-
     configured = Path(settings.upload_directory)
     if configured.is_absolute():
         return str(configured)
-    backend_root = Path(__file__).resolve().parents[1]
-    return str((backend_root / configured).resolve())
+    return str((_backend_root() / configured).resolve())
+
+
+def _frontend_directory() -> Path | None:
+    """Return frontend build dir if index.html exists, else None."""
+    configured = Path(settings.frontend_directory)
+    frontend = configured if configured.is_absolute() else (_backend_root() / configured)
+    index = frontend / "index.html"
+    if frontend.is_dir() and index.is_file():
+        return frontend.resolve()
+    return None
+
+
+def _mount_frontend(application: FastAPI) -> None:
+    """Serve the Vite production build (SPA) from the same origin as the API."""
+    frontend = _frontend_directory()
+    if frontend is None:
+        logger.info(
+            "No frontend build at %s — API-only mode",
+            settings.frontend_directory,
+        )
+        return
+
+    assets = frontend / "assets"
+    if assets.is_dir():
+        application.mount(
+            "/assets",
+            StaticFiles(directory=str(assets)),
+            name="frontend-assets",
+        )
+
+    @application.get("/")
+    async def spa_root() -> FileResponse:
+        return FileResponse(frontend / "index.html")
+
+    @application.get("/{full_path:path}")
+    async def spa_fallback(full_path: str) -> FileResponse:
+        first = full_path.split("/", 1)[0]
+        if first in _API_PREFIXES or full_path in _API_PREFIXES:
+            raise HTTPException(status_code=404, detail="Not Found")
+        candidate = (frontend / full_path).resolve()
+        try:
+            candidate.relative_to(frontend)
+        except ValueError as exc:
+            raise HTTPException(status_code=404, detail="Not Found") from exc
+        if candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(frontend / "index.html")
+
+    logger.info("Serving frontend from %s", frontend)
 
 
 @asynccontextmanager
@@ -68,14 +130,18 @@ def create_app() -> FastAPI:
     application.add_middleware(RequestLoggerMiddleware)
     application.add_middleware(AuthenticationMiddleware)
     application.add_middleware(RequestIDMiddleware)
-    application.add_middleware(
-        CORSMiddleware,
-        allow_origins=settings.cors_origin_list,
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-        expose_headers=["X-Request-ID"],
-    )
+    # In development, also allow any localhost / 127.0.0.1 port (Vite often
+    # hops off 5173 when that port is already taken).
+    cors_kwargs: dict = {
+        "allow_origins": settings.cors_origin_list,
+        "allow_credentials": True,
+        "allow_methods": ["*"],
+        "allow_headers": ["*"],
+        "expose_headers": ["X-Request-ID"],
+    }
+    if not settings.is_production:
+        cors_kwargs["allow_origin_regex"] = r"https?://(localhost|127\.0\.0\.1)(:\d+)?"
+    application.add_middleware(CORSMiddleware, **cors_kwargs)
 
     if settings.is_production:
         application.add_middleware(
@@ -94,6 +160,9 @@ def create_app() -> FastAPI:
     application.include_router(api_router, prefix=settings.api_v1_prefix)
     # Spec also lists GET /health and GET /version at root for probes.
     application.include_router(system_router)
+
+    # SPA last so it does not shadow API routes
+    _mount_frontend(application)
 
     return application
 

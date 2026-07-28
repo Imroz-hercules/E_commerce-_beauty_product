@@ -66,6 +66,49 @@ class InventoryCommitService(BaseService):
             )
         self.db.flush()
 
+    def commit_pos_sale(
+        self,
+        order: Order,
+        *,
+        actor_id: uuid.UUID | None = None,
+    ) -> None:
+        """POS/Quick sale: deduct stock without requiring reserved >= qty."""
+        for item in order.items or []:
+            if item.product_id is None:
+                continue
+            inv = self.inventory.get_by_product_id(item.product_id)
+            if inv is None:
+                raise NotFoundException(
+                    f"Inventory not found for product {item.product_id}"
+                )
+            qty = int(item.quantity)
+            if inv.available < qty:
+                raise BusinessException(
+                    f"Insufficient available stock for product {item.product_id}"
+                )
+            stock_before = inv.stock
+            inv.stock = max(stock_before - qty, 0)
+            inv.available = max(inv.stock - inv.reserved, 0)
+            if actor_id is not None:
+                inv.updated_by = actor_id
+            self.db.add(
+                InventoryHistory(
+                    inventory_id=inv.id,
+                    product_id=inv.product_id,
+                    adjustment_type=InventoryAdjustmentType.SALE,
+                    quantity_delta=-qty,
+                    quantity_before=stock_before,
+                    quantity_after=inv.stock,
+                    reason="POS sale",
+                    reference=order.order_number,
+                    reference_type="order",
+                    reference_id=order.id,
+                    created_by=actor_id,
+                    updated_by=actor_id,
+                )
+            )
+        self.db.flush()
+
     def release_reservation(
         self,
         order: Order,

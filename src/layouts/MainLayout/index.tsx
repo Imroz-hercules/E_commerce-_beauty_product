@@ -1,19 +1,23 @@
+import { Suspense, lazy } from 'react'
 import { Outlet } from 'react-router-dom'
-import { AnnouncementBar } from '@/components/layout/AnnouncementBar'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { MiniCart } from '@/components/cart'
+
+const MiniCart = lazy(() =>
+  import('@/components/cart/MiniCart').then((m) => ({ default: m.MiniCart })),
+)
 
 export function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <AnnouncementBar />
       <Header />
       <main id="main-content" className="flex-1">
         <Outlet />
       </main>
       <Footer />
-      <MiniCart />
+      <Suspense fallback={null}>
+        <MiniCart />
+      </Suspense>
     </div>
   )
 }

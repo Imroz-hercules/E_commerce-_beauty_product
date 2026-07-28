@@ -13,6 +13,8 @@ from app.models.order import (
     OrderTimeline,
     Payment,
     Refund,
+    SalesReturn,
+    SalesReturnItem,
     WebhookEvent,
 )
 from app.models.review import Review
@@ -51,6 +53,8 @@ __all__ = [
     "Refund",
     "Review",
     "Role",
+    "SalesReturn",
+    "SalesReturnItem",
     "SearchQueryLog",
     "Session",
     "Setting",

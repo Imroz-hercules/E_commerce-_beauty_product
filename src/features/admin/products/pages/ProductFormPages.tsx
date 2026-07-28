@@ -8,6 +8,8 @@ import { productService } from '../services/productService'
 import type { AdminProduct } from '@/features/admin/shared/types'
 
 function valuesToPayload(values: ProductFormValues) {
+  const shortDescription =
+    values.shortDescription?.trim() || values.description.trim().slice(0, 120)
   return {
     name: values.name,
     brand: '',
@@ -15,13 +17,13 @@ function valuesToPayload(values: ProductFormValues) {
     category: '',
     categoryId: values.categoryId,
     description: values.description,
-    shortDescription: values.shortDescription,
+    shortDescription,
     price: values.price,
     mrp: values.mrp,
     discount: values.discount,
     gstPercentage: values.gstPercentage,
     stock: values.stock,
-    lowStockThreshold: values.lowStockThreshold,
+    lowStockThreshold: values.lowStockThreshold || 10,
     sku: values.sku,
     thumbnail: values.thumbnail,
     images: values.images
@@ -37,8 +39,8 @@ function valuesToPayload(values: ProductFormValues) {
     bestSeller: values.bestSeller,
     newArrival: values.newArrival,
     seoTitle: values.seoTitle || values.name,
-    seoDescription: values.seoDescription || values.shortDescription,
-    weightGrams: values.weightGrams,
+    seoDescription: values.seoDescription || shortDescription,
+    weightGrams: values.weightGrams || 0,
   }
 }
 
@@ -53,8 +55,12 @@ export function ProductCreatePage() {
       toast({ title: 'Product created', variant: 'success' })
       navigate(ROUTES.ADMIN_PRODUCTS)
     } catch (error) {
+      const axiosMsg =
+        error && typeof error === 'object' && 'response' in error
+          ? (error as { response?: { data?: { message?: string } } }).response?.data?.message
+          : undefined
       toast({
-        title: error instanceof Error ? error.message : 'Create failed',
+        title: axiosMsg || (error instanceof Error ? error.message : 'Create failed'),
         variant: 'danger',
       })
     } finally {
@@ -65,7 +71,7 @@ export function ProductCreatePage() {
   return (
     <AdminPage
       title="Add product"
-      description="Shopify-style product editor with pricing, inventory, SEO, and preview."
+      description="Fill in the basics, add a photo, set price and stock — then publish."
       breadcrumbs={[
         { label: 'Admin', href: ROUTES.ADMIN_DASHBOARD },
         { label: 'Products', href: ROUTES.ADMIN_PRODUCTS },

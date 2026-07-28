@@ -31,6 +31,12 @@ class Permission(StrEnum):
     MARKETING_WRITE = "marketing.write"
     ANALYTICS_READ = "analytics.read"
     ADMIN_ACCESS = "admin.access"
+    BILLING_POS = "billing.pos"
+    BILLING_QUICK = "billing.quick"
+    BILLING_HISTORY = "billing.history"
+    BILLING_RETURN = "billing.return"
+    BILLING_PRINT = "billing.print"
+    BILLING_CANCEL = "billing.cancel"
 
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
@@ -49,6 +55,12 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         Permission.INVENTORY_VIEW,
         Permission.COUPON_READ,
         Permission.ADMIN_ACCESS,
+        Permission.BILLING_POS,
+        Permission.BILLING_QUICK,
+        Permission.BILLING_HISTORY,
+        Permission.BILLING_RETURN,
+        Permission.BILLING_PRINT,
+        Permission.BILLING_CANCEL,
     },
     "inventory": {
         Permission.PRODUCTS_READ,
@@ -75,6 +87,8 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         Permission.CUSTOMERS_READ,
         Permission.CUSTOMERS_UPDATE,
         Permission.ADMIN_ACCESS,
+        Permission.BILLING_HISTORY,
+        Permission.BILLING_PRINT,
     },
     "customer": {
         Permission.PRODUCTS_READ,
@@ -107,4 +121,10 @@ PERMISSION_LABELS: dict[str, tuple[str, str]] = {
     Permission.MARKETING_WRITE: ("Marketing Write", "Marketing"),
     Permission.ANALYTICS_READ: ("Analytics Read", "Analytics"),
     Permission.ADMIN_ACCESS: ("Admin Access", "Admin"),
+    Permission.BILLING_POS: ("POS Billing", "Billing"),
+    Permission.BILLING_QUICK: ("Quick Payment", "Billing"),
+    Permission.BILLING_HISTORY: ("Sales History", "Billing"),
+    Permission.BILLING_RETURN: ("Create Returns", "Billing"),
+    Permission.BILLING_PRINT: ("Print Invoice", "Billing"),
+    Permission.BILLING_CANCEL: ("Cancel Payment", "Billing"),
 }

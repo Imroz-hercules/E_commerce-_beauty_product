@@ -10,12 +10,12 @@ interface FeatureCardProps {
 
 export function FeatureCard({ icon: Icon, title, description, className }: FeatureCardProps) {
   return (
-    <article className={cn('text-center', className)}>
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-light text-primary">
-        <Icon className="h-6 w-6" aria-hidden />
+    <article className={cn('text-center sm:text-left', className)}>
+      <div className="mx-auto flex h-11 w-11 items-center justify-center border border-border bg-surface text-text sm:mx-0">
+        <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden />
       </div>
-      <h3 className="mt-4 font-display text-lg font-semibold text-text">{title}</h3>
-      <p className="mt-2 text-sm text-text-muted">{description}</p>
+      <h3 className="mt-4 font-display text-lg font-medium tracking-[-0.02em] text-text">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-text-muted">{description}</p>
     </article>
   )
 }

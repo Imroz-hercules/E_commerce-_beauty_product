@@ -19,7 +19,14 @@ const sizeClasses: Record<ContainerSize, string> = {
 
 export function Container({ children, size = 'xl', className, ...props }: ContainerProps) {
   return (
-    <div className={cn('mx-auto w-full px-4 sm:px-6 lg:px-8', sizeClasses[size], className)} {...props}>
+    <div
+      className={cn(
+        'mx-auto w-full px-4 sm:px-6 lg:px-8',
+        sizeClasses[size],
+        className,
+      )}
+      {...props}
+    >
       {children}
     </div>
   )

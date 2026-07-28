@@ -1,65 +1,169 @@
+import { Suspense, type ReactNode } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { ROUTES } from '@/constants'
 import { MainLayout } from '@/layouts/MainLayout'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { PublicRoute, PrivateRoute, AdminRoute, GuestRoute } from '@/routes/guards'
-import {
-  HomePage,
-  ProductsPage,
-  ProductDetailsPage,
-  CategoriesPage,
-  CategoryPage,
-  BrandPage,
-  SearchPage,
-  AboutPage,
-  ContactPage,
-  PrivacyPolicyPage,
-  TermsPage,
-  NotFoundPage,
-} from '@/pages/public'
-import {
-  LoginPage,
-  RegisterPage,
-  ForgotPasswordPage,
-  ResetPasswordPage,
-  VerifyEmailPage,
-  VerifyOtpPage,
-  AccountCreatedPage,
-  SessionExpiredPage,
-  ForbiddenPage,
-} from '@/pages/auth'
-import {
-  ProfilePage,
-  ProfileEditPage,
-  OrdersPage,
-  OrderDetailsPage,
-  WishlistPage,
-  CartPage,
-  CheckoutPage,
-  PaymentSuccessPage,
-  PaymentFailedPage,
-} from '@/pages/customer'
-import {
-  DashboardPage,
-  AdminProductsPage,
-  ProductCreatePage,
-  ProductEditPage,
-  AdminCategoriesPage,
-  AdminBrandsPage,
-  AdminInventoryPage,
-  AdminOrdersPage,
-  AdminOrderDetailsPage,
-  AdminCustomersPage,
-  AdminReviewsPage,
-  AdminCouponsPage,
-  AdminBannersPage,
-  AdminSettingsPage,
-  AdminReportsPage,
-  AdminUsersPage,
-  AdminRolesPage,
-  AdminPermissionsPage,
-} from '@/pages/admin'
+import { PageLoader } from '@/components/common/PageLoader'
+import { lazyNamed } from '@/utils'
+
+function LazyPage({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<PageLoader />}>{children}</Suspense>
+}
+
+/* Public storefront — code-split per page */
+const HomePage = lazyNamed(() => import('@/pages/public/HomePage'), 'HomePage')
+const ProductsPage = lazyNamed(() => import('@/pages/public/ProductsPage'), 'ProductsPage')
+const ProductDetailsPage = lazyNamed(
+  () => import('@/pages/public/ProductDetailsPage'),
+  'ProductDetailsPage',
+)
+const CategoriesPage = lazyNamed(() => import('@/pages/public/CategoriesPage'), 'CategoriesPage')
+const CategoryPage = lazyNamed(() => import('@/pages/public/CategoryPage'), 'CategoryPage')
+const BrandPage = lazyNamed(() => import('@/pages/public/BrandPage'), 'BrandPage')
+const SearchPage = lazyNamed(() => import('@/pages/public/SearchPage'), 'SearchPage')
+const AboutPage = lazyNamed(() => import('@/pages/public/AboutPage'), 'AboutPage')
+const ContactPage = lazyNamed(() => import('@/pages/public/ContactPage'), 'ContactPage')
+const PrivacyPolicyPage = lazyNamed(
+  () => import('@/pages/public/PrivacyPolicyPage'),
+  'PrivacyPolicyPage',
+)
+const TermsPage = lazyNamed(() => import('@/pages/public/TermsPage'), 'TermsPage')
+const NotFoundPage = lazyNamed(() => import('@/pages/public/NotFoundPage'), 'NotFoundPage')
+
+/* Auth */
+const LoginPage = lazyNamed(() => import('@/pages/auth/LoginPage'), 'LoginPage')
+const RegisterPage = lazyNamed(() => import('@/pages/auth/RegisterPage'), 'RegisterPage')
+const ForgotPasswordPage = lazyNamed(
+  () => import('@/pages/auth/ForgotPasswordPage'),
+  'ForgotPasswordPage',
+)
+const ResetPasswordPage = lazyNamed(
+  () => import('@/pages/auth/ResetPasswordPage'),
+  'ResetPasswordPage',
+)
+const VerifyEmailPage = lazyNamed(() => import('@/pages/auth/VerifyEmailPage'), 'VerifyEmailPage')
+const VerifyOtpPage = lazyNamed(() => import('@/pages/auth/VerifyOtpPage'), 'VerifyOtpPage')
+const AccountCreatedPage = lazyNamed(
+  () => import('@/pages/auth/AccountCreatedPage'),
+  'AccountCreatedPage',
+)
+const SessionExpiredPage = lazyNamed(
+  () => import('@/pages/auth/SessionExpiredPage'),
+  'SessionExpiredPage',
+)
+const ForbiddenPage = lazyNamed(() => import('@/pages/auth/ForbiddenPage'), 'ForbiddenPage')
+
+/* Customer */
+const ProfilePage = lazyNamed(() => import('@/pages/customer/ProfilePage'), 'ProfilePage')
+const ProfileEditPage = lazyNamed(() => import('@/pages/customer/ProfileEditPage'), 'ProfileEditPage')
+const OrdersPage = lazyNamed(() => import('@/pages/customer/OrdersPage'), 'OrdersPage')
+const OrderDetailsPage = lazyNamed(
+  () => import('@/pages/customer/OrderDetailsPage'),
+  'OrderDetailsPage',
+)
+const WishlistPage = lazyNamed(() => import('@/pages/customer/WishlistPage'), 'WishlistPage')
+const CartPage = lazyNamed(() => import('@/pages/customer/CartPage'), 'CartPage')
+const CheckoutPage = lazyNamed(() => import('@/pages/customer/CheckoutPage'), 'CheckoutPage')
+const PaymentSuccessPage = lazyNamed(
+  () => import('@/pages/customer/PaymentSuccessPage'),
+  'PaymentSuccessPage',
+)
+const PaymentFailedPage = lazyNamed(
+  () => import('@/pages/customer/PaymentFailedPage'),
+  'PaymentFailedPage',
+)
+
+/* Admin */
+const DashboardPage = lazyNamed(
+  () => import('@/features/admin/dashboard/pages/DashboardPage'),
+  'DashboardPage',
+)
+const AdminProductsPage = lazyNamed(
+  () => import('@/features/admin/products/pages/ProductsListPage'),
+  'ProductsListPage',
+)
+const ProductCreatePage = lazyNamed(
+  () => import('@/features/admin/products/pages/ProductFormPages'),
+  'ProductCreatePage',
+)
+const ProductEditPage = lazyNamed(
+  () => import('@/features/admin/products/pages/ProductFormPages'),
+  'ProductEditPage',
+)
+const AdminCategoriesPage = lazyNamed(
+  () => import('@/features/admin/categories/pages/CategoriesPage'),
+  'CategoriesPage',
+)
+const AdminBrandsPage = lazyNamed(
+  () => import('@/features/admin/brands/pages/BrandsPage'),
+  'BrandsPage',
+)
+const AdminInventoryPage = lazyNamed(
+  () => import('@/features/admin/inventory/pages/InventoryPage'),
+  'InventoryPage',
+)
+const AdminOrdersPage = lazyNamed(
+  () => import('@/features/admin/orders/pages/OrdersListPage'),
+  'OrdersListPage',
+)
+const AdminOrderDetailsPage = lazyNamed(
+  () => import('@/features/admin/orders/pages/OrderDetailsPage'),
+  'OrderDetailsPage',
+)
+const AdminCustomersPage = lazyNamed(
+  () => import('@/features/admin/customers/pages/CustomersPage'),
+  'CustomersPage',
+)
+const AdminReviewsPage = lazyNamed(
+  () => import('@/features/admin/reviews/pages/ReviewsPage'),
+  'ReviewsPage',
+)
+const AdminCouponsPage = lazyNamed(
+  () => import('@/features/admin/coupons/pages/CouponsPage'),
+  'CouponsPage',
+)
+const AdminBannersPage = lazyNamed(
+  () => import('@/features/admin/banners/pages/BannersPage'),
+  'BannersPage',
+)
+const AdminSettingsPage = lazyNamed(
+  () => import('@/features/admin/settings/pages/SettingsPage'),
+  'SettingsPage',
+)
+const AdminReportsPage = lazyNamed(
+  () => import('@/features/admin/reports/pages/ReportsPage'),
+  'ReportsPage',
+)
+const AdminUsersPage = lazyNamed(
+  () => import('@/features/admin/users/pages/UsersListPage'),
+  'UsersListPage',
+)
+const AdminRolesPage = lazyNamed(
+  () => import('@/features/admin/users/pages/RolesPage'),
+  'RolesPage',
+)
+const AdminPermissionsPage = lazyNamed(
+  () => import('@/features/admin/users/pages/PermissionsPage'),
+  'PermissionsPage',
+)
+const PosBillingPage = lazyNamed(
+  () => import('@/features/admin/billing'),
+  'PosBillingPage',
+)
+const QuickPaymentPage = lazyNamed(
+  () => import('@/features/admin/billing'),
+  'QuickPaymentPage',
+)
+const SalesHistoryPage = lazyNamed(
+  () => import('@/features/admin/billing'),
+  'SalesHistoryPage',
+)
+const ReturnsPage = lazyNamed(
+  () => import('@/features/admin/billing'),
+  'ReturnsPage',
+)
 
 export const router = createBrowserRouter([
   {
@@ -68,20 +172,118 @@ export const router = createBrowserRouter([
       {
         element: <MainLayout />,
         children: [
-          { path: ROUTES.HOME, element: <HomePage /> },
-          { path: ROUTES.PRODUCTS, element: <ProductsPage /> },
-          { path: ROUTES.PRODUCT_DETAILS, element: <ProductDetailsPage /> },
-          { path: ROUTES.CATEGORIES, element: <CategoriesPage /> },
-          { path: ROUTES.CATEGORY_DETAILS, element: <CategoryPage /> },
-          { path: ROUTES.BRAND_DETAILS, element: <BrandPage /> },
-          { path: ROUTES.SEARCH, element: <SearchPage /> },
-          { path: ROUTES.ABOUT, element: <AboutPage /> },
-          { path: ROUTES.CONTACT, element: <ContactPage /> },
-          { path: ROUTES.PRIVACY_POLICY, element: <PrivacyPolicyPage /> },
-          { path: ROUTES.TERMS_AND_CONDITIONS, element: <TermsPage /> },
-          { path: ROUTES.FORBIDDEN, element: <ForbiddenPage /> },
-          { path: ROUTES.NOT_FOUND, element: <NotFoundPage /> },
-          { path: '*', element: <NotFoundPage /> },
+          {
+            path: ROUTES.HOME,
+            element: (
+              <LazyPage>
+                <HomePage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.PRODUCTS,
+            element: (
+              <LazyPage>
+                <ProductsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.PRODUCT_DETAILS,
+            element: (
+              <LazyPage>
+                <ProductDetailsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.CATEGORIES,
+            element: (
+              <LazyPage>
+                <CategoriesPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.CATEGORY_DETAILS,
+            element: (
+              <LazyPage>
+                <CategoryPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.BRAND_DETAILS,
+            element: (
+              <LazyPage>
+                <BrandPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.SEARCH,
+            element: (
+              <LazyPage>
+                <SearchPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.ABOUT,
+            element: (
+              <LazyPage>
+                <AboutPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.CONTACT,
+            element: (
+              <LazyPage>
+                <ContactPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.PRIVACY_POLICY,
+            element: (
+              <LazyPage>
+                <PrivacyPolicyPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.TERMS_AND_CONDITIONS,
+            element: (
+              <LazyPage>
+                <TermsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.FORBIDDEN,
+            element: (
+              <LazyPage>
+                <ForbiddenPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.NOT_FOUND,
+            element: (
+              <LazyPage>
+                <NotFoundPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: '*',
+            element: (
+              <LazyPage>
+                <NotFoundPage />
+              </LazyPage>
+            ),
+          },
         ],
       },
     ],
@@ -92,9 +294,30 @@ export const router = createBrowserRouter([
       {
         element: <AuthLayout />,
         children: [
-          { path: ROUTES.LOGIN, element: <LoginPage /> },
-          { path: ROUTES.REGISTER, element: <RegisterPage /> },
-          { path: ROUTES.FORGOT_PASSWORD, element: <ForgotPasswordPage /> },
+          {
+            path: ROUTES.LOGIN,
+            element: (
+              <LazyPage>
+                <LoginPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.REGISTER,
+            element: (
+              <LazyPage>
+                <RegisterPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.FORGOT_PASSWORD,
+            element: (
+              <LazyPage>
+                <ForgotPasswordPage />
+              </LazyPage>
+            ),
+          },
         ],
       },
     ],
@@ -105,11 +328,46 @@ export const router = createBrowserRouter([
       {
         element: <AuthLayout />,
         children: [
-          { path: ROUTES.RESET_PASSWORD, element: <ResetPasswordPage /> },
-          { path: ROUTES.VERIFY_EMAIL, element: <VerifyEmailPage /> },
-          { path: ROUTES.VERIFY_OTP, element: <VerifyOtpPage /> },
-          { path: ROUTES.ACCOUNT_CREATED, element: <AccountCreatedPage /> },
-          { path: ROUTES.SESSION_EXPIRED, element: <SessionExpiredPage /> },
+          {
+            path: ROUTES.RESET_PASSWORD,
+            element: (
+              <LazyPage>
+                <ResetPasswordPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.VERIFY_EMAIL,
+            element: (
+              <LazyPage>
+                <VerifyEmailPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.VERIFY_OTP,
+            element: (
+              <LazyPage>
+                <VerifyOtpPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.ACCOUNT_CREATED,
+            element: (
+              <LazyPage>
+                <AccountCreatedPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.SESSION_EXPIRED,
+            element: (
+              <LazyPage>
+                <SessionExpiredPage />
+              </LazyPage>
+            ),
+          },
         ],
       },
     ],
@@ -120,15 +378,78 @@ export const router = createBrowserRouter([
       {
         element: <MainLayout />,
         children: [
-          { path: ROUTES.PROFILE, element: <ProfilePage /> },
-          { path: ROUTES.PROFILE_EDIT, element: <ProfileEditPage /> },
-          { path: ROUTES.ORDERS, element: <OrdersPage /> },
-          { path: ROUTES.ORDER_DETAILS, element: <OrderDetailsPage /> },
-          { path: ROUTES.WISHLIST, element: <WishlistPage /> },
-          { path: ROUTES.CART, element: <CartPage /> },
-          { path: ROUTES.CHECKOUT, element: <CheckoutPage /> },
-          { path: ROUTES.PAYMENT_SUCCESS, element: <PaymentSuccessPage /> },
-          { path: ROUTES.PAYMENT_FAILED, element: <PaymentFailedPage /> },
+          {
+            path: ROUTES.PROFILE,
+            element: (
+              <LazyPage>
+                <ProfilePage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.PROFILE_EDIT,
+            element: (
+              <LazyPage>
+                <ProfileEditPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.ORDERS,
+            element: (
+              <LazyPage>
+                <OrdersPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.ORDER_DETAILS,
+            element: (
+              <LazyPage>
+                <OrderDetailsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.WISHLIST,
+            element: (
+              <LazyPage>
+                <WishlistPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.CART,
+            element: (
+              <LazyPage>
+                <CartPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.CHECKOUT,
+            element: (
+              <LazyPage>
+                <CheckoutPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.PAYMENT_SUCCESS,
+            element: (
+              <LazyPage>
+                <PaymentSuccessPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: ROUTES.PAYMENT_FAILED,
+            element: (
+              <LazyPage>
+                <PaymentFailedPage />
+              </LazyPage>
+            ),
+          },
         ],
       },
     ],
@@ -141,24 +462,186 @@ export const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { index: true, element: <Navigate to={ROUTES.ADMIN_DASHBOARD} replace /> },
-          { path: 'dashboard', element: <DashboardPage /> },
-          { path: 'products', element: <AdminProductsPage /> },
-          { path: 'products/new', element: <ProductCreatePage /> },
-          { path: 'products/:id/edit', element: <ProductEditPage /> },
-          { path: 'categories', element: <AdminCategoriesPage /> },
-          { path: 'brands', element: <AdminBrandsPage /> },
-          { path: 'inventory', element: <AdminInventoryPage /> },
-          { path: 'orders', element: <AdminOrdersPage /> },
-          { path: 'orders/:id', element: <AdminOrderDetailsPage /> },
-          { path: 'customers', element: <AdminCustomersPage /> },
-          { path: 'reviews', element: <AdminReviewsPage /> },
-          { path: 'coupons', element: <AdminCouponsPage /> },
-          { path: 'banners', element: <AdminBannersPage /> },
-          { path: 'settings', element: <AdminSettingsPage /> },
-          { path: 'reports', element: <AdminReportsPage /> },
-          { path: 'users', element: <AdminUsersPage /> },
-          { path: 'roles', element: <AdminRolesPage /> },
-          { path: 'permissions', element: <AdminPermissionsPage /> },
+          {
+            path: 'dashboard',
+            element: (
+              <LazyPage>
+                <DashboardPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'products',
+            element: (
+              <LazyPage>
+                <AdminProductsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'products/new',
+            element: (
+              <LazyPage>
+                <ProductCreatePage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'products/:id/edit',
+            element: (
+              <LazyPage>
+                <ProductEditPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'categories',
+            element: (
+              <LazyPage>
+                <AdminCategoriesPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'brands',
+            element: (
+              <LazyPage>
+                <AdminBrandsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'inventory',
+            element: (
+              <LazyPage>
+                <AdminInventoryPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'orders',
+            element: (
+              <LazyPage>
+                <AdminOrdersPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'orders/:id',
+            element: (
+              <LazyPage>
+                <AdminOrderDetailsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'customers',
+            element: (
+              <LazyPage>
+                <AdminCustomersPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'reviews',
+            element: (
+              <LazyPage>
+                <AdminReviewsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'coupons',
+            element: (
+              <LazyPage>
+                <AdminCouponsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'banners',
+            element: (
+              <LazyPage>
+                <AdminBannersPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'settings',
+            element: (
+              <LazyPage>
+                <AdminSettingsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'reports',
+            element: (
+              <LazyPage>
+                <AdminReportsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'users',
+            element: (
+              <LazyPage>
+                <AdminUsersPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'roles',
+            element: (
+              <LazyPage>
+                <AdminRolesPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'permissions',
+            element: (
+              <LazyPage>
+                <AdminPermissionsPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'billing',
+            element: <Navigate to={ROUTES.ADMIN_BILLING_POS} replace />,
+          },
+          {
+            path: 'billing/pos',
+            element: (
+              <LazyPage>
+                <PosBillingPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'billing/quick',
+            element: (
+              <LazyPage>
+                <QuickPaymentPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'billing/history',
+            element: (
+              <LazyPage>
+                <SalesHistoryPage />
+              </LazyPage>
+            ),
+          },
+          {
+            path: 'billing/returns',
+            element: (
+              <LazyPage>
+                <ReturnsPage />
+              </LazyPage>
+            ),
+          },
         ],
       },
     ],

@@ -11,7 +11,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import Uuid
 
 from app.models.base import BaseModel
-from app.models.enums import OrderStatus, PaymentStatus
+from app.models.enums import OrderStatus, OrderType, PaymentStatus, SalesChannel
 
 if TYPE_CHECKING:
     from app.models.customer.customer import Customer
@@ -35,6 +35,8 @@ class Order(BaseModel):
         Index("idx_orders_status", "status"),
         Index("idx_orders_payment_status", "payment_status"),
         Index("idx_orders_created_at", "created_at"),
+        Index("idx_orders_sales_channel", "sales_channel"),
+        Index("idx_orders_order_type", "order_type"),
     )
 
     order_number: Mapped[str] = mapped_column(String(50), nullable=False)
@@ -42,6 +44,34 @@ class Order(BaseModel):
     customer_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("customers.id", ondelete="RESTRICT"), nullable=False
     )
+    order_type: Mapped[OrderType] = mapped_column(
+        Enum(
+            OrderType,
+            name="order_type",
+            values_callable=lambda x: [e.value for e in x],
+            native_enum=False,
+            length=32,
+        ),
+        nullable=False,
+        default=OrderType.PRODUCT,
+        server_default="product",
+    )
+    sales_channel: Mapped[SalesChannel] = mapped_column(
+        Enum(
+            SalesChannel,
+            name="sales_channel",
+            values_callable=lambda x: [e.value for e in x],
+            native_enum=False,
+            length=32,
+        ),
+        nullable=False,
+        default=SalesChannel.ONLINE,
+        server_default="online",
+    )
+    cashier_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[OrderStatus] = mapped_column(
         Enum(
             OrderStatus,

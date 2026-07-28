@@ -20,17 +20,17 @@ export function Newsletter({ className, variant = 'section' }: NewsletterProps) 
     <div className={cn(variant === 'section' && 'text-center', className)}>
       {variant === 'section' ? (
         <>
-          <h2 className="font-display text-3xl font-semibold text-text md:text-4xl">
-            Stay in the glow
+          <h2 className="font-display text-3xl font-medium tracking-[-0.03em] text-text sm:text-4xl md:text-[2.75rem]">
+            Get updates
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-text-muted">
-            New arrivals, ritual tips, and exclusive offers — delivered gently to your inbox.
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-text-muted sm:text-base">
+            New products, tips, and offers — sent to your email.
           </p>
         </>
       ) : (
         <>
           <h3 className="font-display text-sm font-semibold text-text">Newsletter</h3>
-          <p className="mt-2 text-sm text-text-muted">Beauty notes, not noise.</p>
+          <p className="mt-2 text-sm text-text-muted">Product news and offers by email.</p>
         </>
       )}
       <form

@@ -13,7 +13,7 @@ interface DesktopNavigationProps {
 
 export function DesktopNavigation({ items }: DesktopNavigationProps) {
   return (
-    <nav className="hidden items-center gap-5 lg:flex" aria-label="Main">
+    <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Main">
       {items.map((item) => (
         <NavLink
           key={item.href}
@@ -21,8 +21,8 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
           end={item.href === ROUTES.HOME}
           className={({ isActive }) =>
             cn(
-              'text-sm font-medium text-text-muted transition-colors hover:text-primary',
-              isActive && 'text-primary',
+              'text-[11px] font-medium tracking-[0.14em] text-text-muted uppercase transition-colors hover:text-text',
+              isActive && 'text-text',
             )
           }
         >

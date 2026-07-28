@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Heart, Menu, Search, ShoppingBag, User, X, ChevronDown } from 'lucide-react'
+import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import { APP_NAME, MAIN_NAVIGATION, ROUTES, categoryPath } from '@/constants'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
@@ -17,7 +17,7 @@ const navItems = MAIN_NAVIGATION
 export function Header() {
   const navigate = useNavigate()
   const [isMobileOpen, setIsMobileOpen] = useState(false)
-  const [isMegaOpen, setIsMegaOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const openMiniCart = useCartStore((state) => state.openMiniCart)
   const cartCount = useCartStore((state) =>
@@ -28,8 +28,11 @@ export function Header() {
   const user = useAuthStore((state) => state.user)
   const logout = useAuthStore((state) => state.logout)
   const showAdmin = hasAdminAccess(user)
-  const { data: categoriesData } = useCategories({ page_size: 8, active_only: true })
-  const categories = categoriesData?.items ?? []
+  const { data: categoriesData } = useCategories(
+    { page_size: 8, active_only: true },
+  )
+  // Categories only needed when the mobile menu is open
+  const categories = isMobileOpen ? (categoriesData?.items ?? []) : []
 
   useEffect(() => {
     document.body.style.overflow = isMobileOpen ? 'hidden' : ''
@@ -38,215 +41,186 @@ export function Header() {
     }
   }, [isMobileOpen])
 
-  const handleSearch = (event: FormEvent) => {
+  const submitSearch = (event: FormEvent) => {
     event.preventDefault()
     const query = searchQuery.trim()
     navigate(query ? `${ROUTES.SEARCH}?q=${encodeURIComponent(query)}` : ROUTES.SEARCH)
+    setSearchOpen(false)
     setIsMobileOpen(false)
   }
 
-  return (
-    <header className="sticky top-0 z-[var(--z-sticky)] border-b border-border bg-surface">
-      <Container className="flex h-16 items-center gap-3 md:gap-6">
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="lg:hidden"
-          aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setIsMobileOpen((open) => !open)}
-        >
-          {isMobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
+  const iconBtn =
+    'relative inline-flex h-10 w-10 items-center justify-center text-text transition-opacity hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
 
+  return (
+    <header className="sticky top-0 z-[var(--z-sticky)] border-b border-border/70 bg-background">
+      <Container className="relative grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 sm:h-16 md:h-[4.5rem]">
+        {/* Left: mobile menu + desktop nav */}
+        <div className="flex items-center justify-start gap-1">
+          <button
+            type="button"
+            className={cn(iconBtn, 'lg:hidden')}
+            aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setIsMobileOpen((open) => !open)}
+          >
+            {isMobileOpen ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
+          </button>
+          <div className="hidden lg:block">
+            <DesktopNavigation items={navItems} />
+          </div>
+        </div>
+
+        {/* Center logo */}
         <Link
           to={ROUTES.HOME}
-          className="font-display shrink-0 text-xl font-semibold tracking-tight text-primary"
+          className="font-display justify-self-center text-center text-[1.35rem] font-medium tracking-[-0.02em] text-text sm:text-2xl md:text-[1.75rem]"
         >
           {APP_NAME}
         </Link>
 
-        <div className="hidden items-center gap-5 lg:flex">
-          <DesktopNavigation items={navItems.filter((item) => item.href !== ROUTES.CATEGORIES)} />
-          <div
-            className="relative"
-            onMouseEnter={() => setIsMegaOpen(true)}
-            onMouseLeave={() => setIsMegaOpen(false)}
-          >
-            <button
-              type="button"
-              className={cn(
-                'inline-flex items-center gap-1 text-sm font-medium text-text-muted transition-colors hover:text-primary',
-                isMegaOpen && 'text-primary',
-              )}
-              aria-expanded={isMegaOpen}
-              aria-haspopup="true"
-            >
-              Categories
-              <ChevronDown className="h-4 w-4" />
-            </button>
-            {isMegaOpen ? (
-              <div className="absolute top-full left-0 z-[var(--z-dropdown)] w-[min(90vw,720px)] pt-3">
-                <div className="border border-border bg-surface p-6 shadow-lg">
-                  <p className="mb-4 text-xs font-semibold tracking-wide text-text-muted uppercase">
-                    Shop by category
-                  </p>
-                  <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                    {categories.map((category) => (
-                      <Link
-                        key={category.id}
-                        to={categoryPath(category.slug)}
-                        className="group flex flex-col gap-2"
-                        onClick={() => setIsMegaOpen(false)}
-                      >
-                        <div className="aspect-[4/3] overflow-hidden bg-gray-100">
-                          <img
-                            src={category.image}
-                            alt=""
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        </div>
-                        <span className="text-sm font-medium text-text group-hover:text-primary">
-                          {category.name}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : null}
-          </div>
-        </div>
-
-        <form
-          onSubmit={handleSearch}
-          className="ml-auto hidden max-w-xs flex-1 md:block lg:max-w-sm"
-        >
-          <Input
-            type="search"
-            name="q"
-            placeholder="Search products…"
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            aria-label="Search products"
-          />
-        </form>
-
-        <div className="ml-auto flex items-center gap-1 md:ml-0">
-          <Button
+        {/* Right icons */}
+        <div className="flex items-center justify-end gap-0 sm:gap-0.5">
+          <button
             type="button"
-            variant="ghost"
-            size="sm"
-            className="md:hidden"
+            className={iconBtn}
             aria-label="Search"
-            onClick={() => navigate(ROUTES.SEARCH)}
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen((open) => !open)}
           >
-            <Search className="h-5 w-5" />
-          </Button>
+            <Search className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
+          </button>
           <Link
             to={ROUTES.WISHLIST}
-            className="relative hidden rounded-md p-2 text-text-muted transition-colors hover:bg-gray-100 hover:text-primary sm:inline-flex"
+            className={cn(iconBtn, 'hidden sm:inline-flex')}
             aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} items` : ''}`}
           >
-            <Heart className="h-5 w-5" />
+            <Heart className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
             {wishlistCount > 0 ? (
-              <span className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-white">
+              <span className="absolute top-1.5 right-1.5 flex h-3.5 min-w-3.5 items-center justify-center bg-primary px-0.5 text-[9px] font-semibold text-white">
                 {wishlistCount}
               </span>
             ) : null}
           </Link>
           <button
             type="button"
-            className="relative rounded-md p-2 text-text-muted transition-colors hover:bg-gray-100 hover:text-primary"
+            className={iconBtn}
             aria-label={`Open cart${cartCount ? `, ${cartCount} items` : ''}`}
             onClick={openMiniCart}
           >
-            <ShoppingBag className="h-5 w-5" />
+            <ShoppingBag className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
             {cartCount > 0 ? (
-              <span className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-white">
+              <span className="absolute top-1.5 right-1.5 flex h-3.5 min-w-3.5 items-center justify-center bg-primary px-0.5 text-[9px] font-semibold text-white">
                 {cartCount}
               </span>
             ) : null}
           </button>
           {isAuthenticated ? (
-            <div className="relative hidden items-center gap-1 sm:flex">
+            <>
               {showAdmin ? (
                 <Link
                   to={ROUTES.ADMIN_DASHBOARD}
-                  className="rounded-md px-2 py-1.5 text-xs font-semibold tracking-wide text-primary uppercase transition-colors hover:bg-gray-100"
+                  className="ml-1 hidden text-[10px] font-medium tracking-[0.12em] text-text-muted uppercase transition-opacity hover:opacity-60 lg:inline"
                 >
-                  Admin panel
+                  Admin
                 </Link>
               ) : null}
               <Link
                 to={ROUTES.PROFILE}
-                className="rounded-md p-2 text-text-muted transition-colors hover:bg-gray-100 hover:text-primary"
+                className={cn(iconBtn, 'hidden sm:inline-flex')}
                 aria-label={`Account for ${user?.firstName ?? 'user'}`}
               >
-                <User className="h-5 w-5" />
+                <User className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
               </Link>
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="text-xs text-text-muted"
+                className="hidden !h-8 !px-2 !tracking-normal !normal-case text-[11px] text-text-muted sm:inline-flex"
                 onClick={() => void logout()}
               >
                 Logout
               </Button>
-            </div>
+            </>
           ) : (
-            <Link
-              to={ROUTES.LOGIN}
-              className="hidden rounded-md p-2 text-text-muted transition-colors hover:bg-gray-100 hover:text-primary sm:inline-flex"
-              aria-label="Login"
-            >
-              <User className="h-5 w-5" />
+            <Link to={ROUTES.LOGIN} className={cn(iconBtn, 'hidden sm:inline-flex')} aria-label="Login">
+              <User className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
             </Link>
           )}
         </div>
       </Container>
 
-      {isMobileOpen ? (
-        <div className="border-t border-border bg-surface lg:hidden">
-          <Container className="space-y-4 py-4">
-            <form onSubmit={handleSearch}>
+      {/* Expandable search */}
+      {searchOpen ? (
+        <div className="border-t border-border/70 bg-background">
+          <Container className="py-3">
+            <form onSubmit={submitSearch} className="flex gap-2">
               <Input
                 type="search"
                 name="q"
+                autoFocus
                 placeholder="Search products…"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 aria-label="Search products"
+                className="rounded-none border-border bg-surface"
               />
+              <Button type="submit" size="sm">
+                Search
+              </Button>
             </form>
+          </Container>
+        </div>
+      ) : null}
+
+      {/* Mobile drawer */}
+      {isMobileOpen ? (
+        <div className="border-t border-border bg-background lg:hidden">
+          <Container className="max-h-[min(70vh,520px)] space-y-5 overflow-y-auto py-5">
             <MobileNavigation items={navItems} onNavigate={() => setIsMobileOpen(false)} />
-            {isAuthenticated && showAdmin ? (
+            <div className="flex flex-wrap gap-3 border-t border-border/70 pt-4 sm:hidden">
               <Link
-                to={ROUTES.ADMIN_DASHBOARD}
+                to={ROUTES.WISHLIST}
                 onClick={() => setIsMobileOpen(false)}
-                className="block rounded-md px-3 py-2 text-sm font-semibold text-primary hover:bg-gray-100"
+                className="text-sm text-text-muted"
               >
-                Admin dashboard
+                Wishlist
               </Link>
-            ) : null}
-            <div>
-              <p className="mb-2 px-3 text-xs font-semibold tracking-wide text-text-muted uppercase">
-                Categories
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {categories.map((category) => (
-                  <Link
-                    key={category.id}
-                    to={categoryPath(category.slug)}
-                    onClick={() => setIsMobileOpen(false)}
-                    className="rounded-md px-3 py-2 text-sm text-text-muted hover:bg-gray-100 hover:text-primary"
-                  >
-                    {category.name}
-                  </Link>
-                ))}
-              </div>
+              <Link
+                to={isAuthenticated ? ROUTES.PROFILE : ROUTES.LOGIN}
+                onClick={() => setIsMobileOpen(false)}
+                className="text-sm text-text-muted"
+              >
+                {isAuthenticated ? 'Account' : 'Sign in'}
+              </Link>
+              {isAuthenticated && showAdmin ? (
+                <Link
+                  to={ROUTES.ADMIN_DASHBOARD}
+                  onClick={() => setIsMobileOpen(false)}
+                  className="text-sm text-text-muted"
+                >
+                  Admin
+                </Link>
+              ) : null}
             </div>
+            {categories.length ? (
+              <div>
+                <p className="mb-2 text-[11px] font-medium tracking-[0.16em] text-text-muted uppercase">
+                  Categories
+                </p>
+                <div className="grid grid-cols-2 gap-1">
+                  {categories.map((category) => (
+                    <Link
+                      key={category.id}
+                      to={categoryPath(category.slug)}
+                      onClick={() => setIsMobileOpen(false)}
+                      className="px-1 py-2.5 text-sm text-text-muted hover:text-text"
+                    >
+                      {category.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </Container>
         </div>
       ) : null}

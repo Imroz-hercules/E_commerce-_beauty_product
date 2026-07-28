@@ -1,4 +1,5 @@
 import type { InstagramItem } from '@/types'
+import { LazyImage } from '@/components/common/LazyImage'
 import { cn } from '@/utils'
 
 interface InstagramCardProps {
@@ -15,12 +16,10 @@ export function InstagramCard({ item, className }: InstagramCardProps) {
       className={cn('group relative block aspect-square overflow-hidden', className)}
       aria-label={item.alt}
     >
-      <img
+      <LazyImage
         src={item.image}
         alt={item.alt}
         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-        loading="lazy"
-        decoding="async"
       />
       <div className="absolute inset-0 bg-secondary/0 transition-colors duration-300 group-hover:bg-secondary/35" />
     </a>

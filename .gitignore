@@ -17,6 +17,21 @@ dist-ssr
 .env.*
 !.env.example
 
+# Portable installer build artifacts (Inno Setup)
+packaging/.cache/
+packaging/output/
+packaging/payload/python/
+packaging/payload/postgres/
+packaging/payload/backend/
+packaging/payload/scripts/
+packaging/payload/launch.bat
+packaging/payload/stop.bat
+packaging/payload/data/
+packaging/payload/logs/
+
+# Local PostgreSQL binaries drop (not source)
+/pgsql/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

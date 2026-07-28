@@ -9,7 +9,7 @@ interface ScrollRevealProps {
 
 /**
  * Lightweight scroll reveal using IntersectionObserver + CSS.
- * Avoids Framer Motion observers/layouts on every section.
+ * Avoids Framer Motion. will-change is applied only while entering view.
  */
 export function ScrollReveal({ children, className, delay = 0 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -35,7 +35,7 @@ export function ScrollReveal({ children, className, delay = 0 }: ScrollRevealPro
           observer.disconnect()
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+      { rootMargin: '0px 0px -5% 0px', threshold: 0.08 },
     )
 
     observer.observe(node)

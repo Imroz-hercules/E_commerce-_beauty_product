@@ -1,4 +1,4 @@
-export const APP_NAME = 'BeautyStore'
+export const APP_NAME = 'Beauty Store'
 export const APP_DESCRIPTION = 'Beauty Products E-Commerce Platform'
 export const APP_VERSION = '0.1.0'
 export const DEFAULT_LOCALE = 'en-IN'
