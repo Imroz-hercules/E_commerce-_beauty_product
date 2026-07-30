@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import { APP_NAME, MAIN_NAVIGATION, ROUTES, categoryPath } from '@/constants'
+import { appConfig } from '@/config'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -13,6 +14,7 @@ import { useCategories } from '@/features/catalog'
 import { hasAdminAccess } from '@/utils/authAccess'
 
 const navItems = MAIN_NAVIGATION
+const commerceEnabled = appConfig.commerceEnabled
 
 export function Header() {
   const navigate = useNavigate()
@@ -89,31 +91,35 @@ export function Header() {
           >
             <Search className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
           </button>
-          <Link
-            to={ROUTES.WISHLIST}
-            className={cn(iconBtn, 'hidden sm:inline-flex')}
-            aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} items` : ''}`}
-          >
-            <Heart className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
-            {wishlistCount > 0 ? (
-              <span className="absolute top-1.5 right-1.5 flex h-3.5 min-w-3.5 items-center justify-center bg-primary px-0.5 text-[9px] font-semibold text-white">
-                {wishlistCount}
-              </span>
-            ) : null}
-          </Link>
-          <button
-            type="button"
-            className={iconBtn}
-            aria-label={`Open cart${cartCount ? `, ${cartCount} items` : ''}`}
-            onClick={openMiniCart}
-          >
-            <ShoppingBag className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
-            {cartCount > 0 ? (
-              <span className="absolute top-1.5 right-1.5 flex h-3.5 min-w-3.5 items-center justify-center bg-primary px-0.5 text-[9px] font-semibold text-white">
-                {cartCount}
-              </span>
-            ) : null}
-          </button>
+          {commerceEnabled ? (
+            <>
+              <Link
+                to={ROUTES.WISHLIST}
+                className={cn(iconBtn, 'hidden sm:inline-flex')}
+                aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} items` : ''}`}
+              >
+                <Heart className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
+                {wishlistCount > 0 ? (
+                  <span className="absolute top-1.5 right-1.5 flex h-3.5 min-w-3.5 items-center justify-center bg-primary px-0.5 text-[9px] font-semibold text-white">
+                    {wishlistCount}
+                  </span>
+                ) : null}
+              </Link>
+              <button
+                type="button"
+                className={iconBtn}
+                aria-label={`Open cart${cartCount ? `, ${cartCount} items` : ''}`}
+                onClick={openMiniCart}
+              >
+                <ShoppingBag className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
+                {cartCount > 0 ? (
+                  <span className="absolute top-1.5 right-1.5 flex h-3.5 min-w-3.5 items-center justify-center bg-primary px-0.5 text-[9px] font-semibold text-white">
+                    {cartCount}
+                  </span>
+                ) : null}
+              </button>
+            </>
+          ) : null}
           {isAuthenticated ? (
             <>
               {showAdmin ? (
@@ -158,7 +164,7 @@ export function Header() {
                 type="search"
                 name="q"
                 autoFocus
-                placeholder="Search products…"
+                placeholder="Search the collection…"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 aria-label="Search products"
@@ -178,13 +184,15 @@ export function Header() {
           <Container className="max-h-[min(70vh,520px)] space-y-5 overflow-y-auto py-5">
             <MobileNavigation items={navItems} onNavigate={() => setIsMobileOpen(false)} />
             <div className="flex flex-wrap gap-3 border-t border-border/70 pt-4 sm:hidden">
-              <Link
-                to={ROUTES.WISHLIST}
-                onClick={() => setIsMobileOpen(false)}
-                className="text-sm text-text-muted"
-              >
-                Wishlist
-              </Link>
+              {commerceEnabled ? (
+                <Link
+                  to={ROUTES.WISHLIST}
+                  onClick={() => setIsMobileOpen(false)}
+                  className="text-sm text-text-muted"
+                >
+                  Wishlist
+                </Link>
+              ) : null}
               <Link
                 to={isAuthenticated ? ROUTES.PROFILE : ROUTES.LOGIN}
                 onClick={() => setIsMobileOpen(false)}

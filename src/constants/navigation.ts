@@ -11,7 +11,7 @@ export interface AdminNavGroup {
 }
 
 export const MAIN_NAVIGATION: NavItem[] = [
-  { label: 'Shop All', href: ROUTES.PRODUCTS },
+  { label: 'Browse All', href: ROUTES.PRODUCTS },
   { label: 'Categories', href: ROUTES.CATEGORIES },
   { label: 'About Us', href: ROUTES.ABOUT },
   { label: 'Contact Us', href: ROUTES.CONTACT },
@@ -44,10 +44,8 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   {
     label: 'Sales',
     items: [
-      { label: 'POS Billing', href: ROUTES.ADMIN_BILLING_POS },
-      { label: 'Quick Payment', href: ROUTES.ADMIN_BILLING_QUICK },
+      { label: 'Billing', href: ROUTES.ADMIN_BILLING_POS },
       { label: 'Sales History', href: ROUTES.ADMIN_BILLING_HISTORY },
-      { label: 'Returns', href: ROUTES.ADMIN_BILLING_RETURNS },
     ],
   },
   {
@@ -92,6 +90,10 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
 export const CUSTOMER_NAVIGATION: NavItem[] = [
   { label: 'Profile', href: ROUTES.PROFILE },
   { label: 'Orders', href: ROUTES.ORDERS },
+]
+
+/** Commerce links — only show when showcase mode is off. */
+export const CUSTOMER_COMMERCE_NAVIGATION: NavItem[] = [
   { label: 'Wishlist', href: ROUTES.WISHLIST },
   { label: 'Cart', href: ROUTES.CART },
 ]

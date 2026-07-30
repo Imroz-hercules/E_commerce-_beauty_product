@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -11,14 +12,26 @@ import { ImageGalleryField, ImageUploadField } from '@/components/admin/ImageUpl
 import { brandService } from '@/features/admin/brands/services/brandService'
 import { categoryService } from '@/features/admin/categories/services/categoryService'
 import { imageService } from '@/services/media/imageService'
+import { ROUTES } from '@/constants'
 import type { AdminBrand, AdminCategory } from '@/features/admin/shared/types'
+
+function slugSku(name: string): string {
+  const base = name
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 16)
+  const suffix = Date.now().toString(36).toUpperCase().slice(-4)
+  return base ? `${base}-${suffix}` : `SKU-${suffix}`
+}
 
 const productFormSchema = z
   .object({
     name: z.string().min(2, 'Enter a product name'),
     brandId: z.string().min(1, 'Select a brand'),
     categoryId: z.string().min(1, 'Select a category'),
-    description: z.string().min(5, 'Add a short description'),
+    description: z.string().min(2, 'Add a short description'),
     shortDescription: z.string(),
     price: z.number().positive('Enter selling price'),
     mrp: z.number().min(0, 'Enter MRP'),
@@ -26,12 +39,12 @@ const productFormSchema = z
     gstPercentage: z.number().min(0).max(100),
     stock: z.number().min(0, 'Stock cannot be negative'),
     lowStockThreshold: z.number().min(0),
-    sku: z.string().min(2, 'Enter a SKU'),
+    sku: z.string(),
     thumbnail: z
       .string()
       .min(1, 'Add a product photo')
       .refine((value) => imageService.validateUrl(value), 'Upload an image or enter a valid URL'),
-    images: z.string().min(1, 'Add at least one photo'),
+    images: z.string(),
     tags: z.string(),
     status: z.enum(['active', 'draft', 'archived']),
     featured: z.boolean(),
@@ -83,7 +96,7 @@ function toValues(
       thumbnail: '',
       images: '',
       tags: '',
-      status: 'draft',
+      status: 'active',
       featured: false,
       bestSeller: false,
       newArrival: false,
@@ -146,9 +159,9 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
   }, [initial, brands, categories, reset])
 
   const values = useWatch({ control })
+  const missingCatalog = brands.length === 0 || categories.length === 0
 
   const prepareAndSubmit = handleSubmit(async (data) => {
-    // If MRP left blank/0, use sell price. Never send price > MRP to API.
     const price = Number(data.price) || 0
     const mrp = Number(data.mrp) > 0 ? Number(data.mrp) : price
     if (price > mrp) {
@@ -157,10 +170,16 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
     const short =
       data.shortDescription.trim() ||
       data.description.trim().slice(0, 120)
+    const images =
+      data.images.trim() ||
+      data.thumbnail.trim()
+    const sku = data.sku.trim() || slugSku(data.name)
     await onSubmit({
       ...data,
       price,
       mrp,
+      sku,
+      images,
       shortDescription: short,
       seoTitle: data.seoTitle || data.name,
       seoDescription: data.seoDescription || short,
@@ -173,7 +192,21 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
 
   return (
     <form className="mx-auto max-w-3xl space-y-5" onSubmit={prepareAndSubmit} noValidate>
-      <AdminCard title="1. Basics">
+      {missingCatalog ? (
+        <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          Add at least one{' '}
+          <Link to={ROUTES.ADMIN_BRANDS} className="font-medium underline">
+            brand
+          </Link>{' '}
+          and{' '}
+          <Link to={ROUTES.ADMIN_CATEGORIES} className="font-medium underline">
+            category
+          </Link>{' '}
+          before creating a product.
+        </div>
+      ) : null}
+
+      <AdminCard title="1. Basics" description="Name, brand, and category.">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Input
@@ -183,12 +216,6 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
               {...register('name')}
             />
           </div>
-          <Input
-            label="SKU"
-            placeholder="e.g. SERUM-001"
-            error={errors.sku?.message}
-            {...register('sku')}
-          />
           <div>
             <label className="mb-1.5 block text-sm font-medium text-text">Brand</label>
             <select
@@ -206,7 +233,7 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
               <p className="mt-1 text-xs text-danger">{errors.brandId.message}</p>
             ) : null}
           </div>
-          <div className="sm:col-span-2">
+          <div>
             <label className="mb-1.5 block text-sm font-medium text-text">Category</label>
             <select
               className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm"
@@ -222,6 +249,14 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
             {errors.categoryId?.message ? (
               <p className="mt-1 text-xs text-danger">{errors.categoryId.message}</p>
             ) : null}
+          </div>
+          <div className="sm:col-span-2">
+            <Input
+              label="SKU (optional)"
+              placeholder="Leave blank to auto-generate"
+              error={errors.sku?.message}
+              {...register('sku')}
+            />
           </div>
         </div>
       </AdminCard>
@@ -248,22 +283,11 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
             onChange={(next) => setValue('images', next, { shouldValidate: true, shouldDirty: true })}
             folder="products"
           />
-          {errors.images?.message ? (
-            <p className="text-xs text-danger">{errors.images.message}</p>
-          ) : null}
         </div>
       </AdminCard>
 
-      <AdminCard title="3. Price & stock">
+      <AdminCard title="3. Price & stock" description="Sell price is required. MRP and GST can use defaults.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Input
-            label="MRP (₹)"
-            type="number"
-            step="0.01"
-            min="0"
-            error={errors.mrp?.message}
-            {...register('mrp', { valueAsNumber: true })}
-          />
           <Input
             label="Sell price (₹)"
             type="number"
@@ -271,6 +295,14 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
             min="0"
             error={errors.price?.message}
             {...register('price', { valueAsNumber: true })}
+          />
+          <Input
+            label="MRP (₹) — optional"
+            type="number"
+            step="0.01"
+            min="0"
+            error={errors.mrp?.message}
+            {...register('mrp', { valueAsNumber: true })}
           />
           <Input
             label="GST %"
@@ -288,8 +320,7 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
           />
         </div>
         <p className="mt-3 text-xs text-text-muted">
-          Sell price must be less than or equal to MRP. If MRP is empty, it uses the sell price.
-          GST defaults to 18%.
+          If MRP is empty, it uses the sell price. GST defaults to 18%.
         </p>
       </AdminCard>
 
@@ -297,7 +328,7 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
         <div className="space-y-4">
           <Textarea
             label="Description"
-            rows={4}
+            rows={3}
             placeholder="What is this product? Who is it for?"
             error={errors.description?.message}
             {...register('description')}
@@ -313,8 +344,8 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
               className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm"
               {...register('status')}
             >
-              <option value="draft">Draft (not visible in shop)</option>
               <option value="active">Active (live in shop)</option>
+              <option value="draft">Draft (not visible)</option>
               <option value="archived">Archived</option>
             </select>
           </div>
@@ -322,7 +353,7 @@ export function ProductForm({ initial, onSubmit, onCancel, submitting }: Product
             <Button type="button" variant="outline" onClick={onCancel}>
               Cancel
             </Button>
-            <Button type="submit" isLoading={submitting}>
+            <Button type="submit" isLoading={submitting} disabled={missingCatalog}>
               {initial ? 'Save product' : 'Create product'}
             </Button>
           </div>

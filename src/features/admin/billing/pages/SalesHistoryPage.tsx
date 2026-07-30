@@ -162,7 +162,7 @@ export function SalesHistoryPage() {
   ]
 
   return (
-    <AdminPage title="Sales History" description="View all sales across POS, Quick Payment, and Online">
+    <AdminPage title="Sales History" description="Past invoices and store sales — view or refund from here.">
       <BillingTabs />
 
       <AdminCard>

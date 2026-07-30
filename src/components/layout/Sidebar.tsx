@@ -21,9 +21,7 @@ import {
   Users,
   Award,
   Receipt,
-  Zap,
   History,
-  Undo2,
 } from 'lucide-react'
 import { ADMIN_NAV_GROUPS, APP_NAME, ROUTES } from '@/constants'
 import { cn } from '@/utils'
@@ -33,9 +31,7 @@ import { useAuthStore } from '@/store'
 const iconMap: Record<string, ComponentType<{ className?: string }>> = {
   [ROUTES.ADMIN_DASHBOARD]: LayoutDashboard,
   [ROUTES.ADMIN_BILLING_POS]: Receipt,
-  [ROUTES.ADMIN_BILLING_QUICK]: Zap,
   [ROUTES.ADMIN_BILLING_HISTORY]: History,
-  [ROUTES.ADMIN_BILLING_RETURNS]: Undo2,
   [ROUTES.ADMIN_PRODUCTS]: Package,
   [ROUTES.ADMIN_CATEGORIES]: FolderTree,
   [ROUTES.ADMIN_BRANDS]: Award,

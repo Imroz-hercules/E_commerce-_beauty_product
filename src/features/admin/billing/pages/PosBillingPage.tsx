@@ -233,7 +233,7 @@ export function PosBillingPage() {
   const isProcessing = paymentState === 'processing' || paymentState === 'qr'
 
   return (
-    <AdminPage title="POS Billing" description="Point of Sale billing for in-store product sales">
+    <AdminPage title="Billing" description="Search products, add to bill, and take cash or UPI payment.">
       <BillingTabs />
 
       {paymentState === 'success' && invoice ? (

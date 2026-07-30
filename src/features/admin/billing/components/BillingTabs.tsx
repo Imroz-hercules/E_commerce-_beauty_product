@@ -3,8 +3,7 @@ import { ROUTES } from '@/constants'
 import { cn } from '@/utils'
 
 const tabs = [
-  { label: 'POS Billing', href: ROUTES.ADMIN_BILLING_POS },
-  { label: 'Quick Payment', href: ROUTES.ADMIN_BILLING_QUICK },
+  { label: 'Billing', href: ROUTES.ADMIN_BILLING_POS },
   { label: 'Sales History', href: ROUTES.ADMIN_BILLING_HISTORY },
 ]
 

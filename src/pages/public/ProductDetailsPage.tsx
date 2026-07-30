@@ -19,6 +19,7 @@ import {
   RecentlyViewed,
 } from '@/components/product'
 import { brandPath, categoryPath, ROUTES } from '@/constants'
+import { appConfig } from '@/config'
 import { useRecentlyViewedStore } from '@/store'
 import { getProductImage } from '@/utils/product'
 import {
@@ -32,6 +33,7 @@ import { catalogApi } from '@/api/catalog'
 export function ProductDetailsPage() {
   const { slug } = useParams<{ slug: string }>()
   const [quantity, setQuantity] = useState(1)
+  const commerceEnabled = appConfig.commerceEnabled
   const addRecent = useRecentlyViewedStore((state) => state.add)
   const recentSlugs = useRecentlyViewedStore((state) => state.slugs)
 
@@ -162,58 +164,81 @@ export function ProductDetailsPage() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <QuantitySelector
-                value={quantity}
-                onChange={setQuantity}
-                max={Math.max(1, product.stock || 99)}
-              />
-            </div>
+            {commerceEnabled ? (
+              <>
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <QuantitySelector
+                    value={quantity}
+                    onChange={setQuantity}
+                    max={Math.max(1, product.stock || 99)}
+                  />
+                </div>
 
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <AddToCartButton
-                productSlug={product.slug}
-                productId={product.id}
-                productMeta={{
-                  name: product.name,
-                  price: product.price,
-                  mrp: product.mrp,
-                  thumbnail: product.thumbnail,
-                  gstPercentage: product.gstPercentage,
-                }}
-                quantity={quantity}
-                disabled={product.stock <= 0}
-                fullWidth
-                className="sm:flex-1"
-              />
-              <BuyNowButton disabled={product.stock <= 0} fullWidth className="sm:flex-1" />
-            </div>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <WishlistButton
-                variant="button"
-                productSlug={product.slug}
-                productId={product.id}
-                productName={product.name}
-              />
-              <button
-                type="button"
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium text-text transition-colors hover:border-primary hover:text-primary"
-              >
-                <Share2 className="h-4 w-4" />
-                Share product
-              </button>
-            </div>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                  <AddToCartButton
+                    productSlug={product.slug}
+                    productId={product.id}
+                    productMeta={{
+                      name: product.name,
+                      price: product.price,
+                      mrp: product.mrp,
+                      thumbnail: product.thumbnail,
+                      gstPercentage: product.gstPercentage,
+                    }}
+                    quantity={quantity}
+                    disabled={product.stock <= 0}
+                    fullWidth
+                    className="sm:flex-1"
+                  />
+                  <BuyNowButton disabled={product.stock <= 0} fullWidth className="sm:flex-1" />
+                </div>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <WishlistButton
+                    variant="button"
+                    productSlug={product.slug}
+                    productId={product.id}
+                    productName={product.name}
+                  />
+                  <button
+                    type="button"
+                    className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium text-text transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <Share2 className="h-4 w-4" />
+                    Share product
+                  </button>
+                </div>
 
-            <div className="mt-8 space-y-3 border-t border-border pt-6 text-sm text-text-muted">
-              <p className="flex items-start gap-2">
-                <Truck className="mt-0.5 h-4 w-4 text-primary" />
-                Free shipping on orders over $50. Usually delivered in 3–5 days.
-              </p>
-              <p className="flex items-start gap-2">
-                <RotateCcw className="mt-0.5 h-4 w-4 text-primary" />
-                Easy returns within 7 days for unused products in original packaging.
-              </p>
-            </div>
+                <div className="mt-8 space-y-3 border-t border-border pt-6 text-sm text-text-muted">
+                  <p className="flex items-start gap-2">
+                    <Truck className="mt-0.5 h-4 w-4 text-primary" />
+                    Free shipping on orders over $50. Usually delivered in 3–5 days.
+                  </p>
+                  <p className="flex items-start gap-2">
+                    <RotateCcw className="mt-0.5 h-4 w-4 text-primary" />
+                    Easy returns within 7 days for unused products in original packaging.
+                  </p>
+                </div>
+              </>
+            ) : (
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to={ROUTES.PRODUCTS}
+                  className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-white hover:bg-primary-hover"
+                >
+                  Browse collection
+                </Link>
+                <button
+                  type="button"
+                  className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium text-text transition-colors hover:border-primary hover:text-primary"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(window.location.href)
+                  }}
+                >
+                  <Share2 className="h-4 w-4" />
+                  Share product
+                </button>
+              </div>
+            )}
           </div>
         </div>
 

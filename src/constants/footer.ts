@@ -32,11 +32,11 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     ],
   },
   {
-    title: 'Customer Service',
+    title: 'Explore',
     links: [
-      { label: 'My Orders', href: ROUTES.ORDERS },
-      { label: 'Wishlist', href: ROUTES.WISHLIST },
-      { label: 'Cart', href: ROUTES.CART },
+      { label: 'All Products', href: ROUTES.PRODUCTS },
+      { label: 'Search', href: ROUTES.SEARCH },
+      { label: 'Contact Us', href: ROUTES.CONTACT },
     ],
   },
   {

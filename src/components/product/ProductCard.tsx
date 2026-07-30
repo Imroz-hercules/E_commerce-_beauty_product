@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Product } from '@/types'
 import { productDetailsPath } from '@/constants'
+import { appConfig } from '@/config'
 import { cn, getProductImage, formatPrice } from '@/utils'
 import { LazyImage } from '@/components/common/LazyImage'
 import { WishlistButton } from './WishlistButton'
@@ -41,12 +42,14 @@ export function ProductCard({ product, className }: ProductCardProps) {
             </div>
           )}
         </Link>
-        <WishlistButton
-          productName={product.name}
-          productSlug={product.slug}
-          productId={product.id}
-          className="absolute top-2 right-2 z-10 opacity-100 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100"
-        />
+        {appConfig.commerceEnabled ? (
+          <WishlistButton
+            productName={product.name}
+            productSlug={product.slug}
+            productId={product.id}
+            className="absolute top-2 right-2 z-10 opacity-100 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100"
+          />
+        ) : null}
       </div>
 
       <div className="flex w-full min-w-0 flex-1 flex-col items-center gap-0.5 px-0.5 pt-3 sm:gap-1 sm:px-1 sm:pt-5">

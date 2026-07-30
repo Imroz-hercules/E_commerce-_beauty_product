@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Plus, Trash2, Upload, Download } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 import {
   AdminPage,
   AdminCard,
@@ -60,26 +60,18 @@ export function ProductsListPage() {
   return (
     <AdminPage
       title="Products"
-      description="Manage catalog products, inventory flags, and SEO."
+      description="Add and manage cosmetic products shown in your showcase."
       breadcrumbs={[
         { label: 'Admin', href: ROUTES.ADMIN_DASHBOARD },
         { label: 'Products' },
       ]}
       actions={
-        <>
-          <Button type="button" variant="outline" size="sm" onClick={() => toast({ title: 'Import placeholder', variant: 'info' })}>
-            <Upload className="size-4" /> Import
-          </Button>
-          <Button type="button" variant="outline" size="sm" onClick={() => toast({ title: 'Use table Export CSV', variant: 'info' })}>
-            <Download className="size-4" /> Export
-          </Button>
-          <Link
-            to="/admin/products/new"
-            className="inline-flex h-8 items-center gap-2 rounded-md bg-primary px-3 text-sm font-medium text-white hover:bg-primary-hover"
-          >
-            <Plus className="size-4" /> Add product
-          </Link>
-        </>
+        <Link
+          to={ROUTES.ADMIN_PRODUCT_NEW}
+          className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white hover:bg-primary-hover"
+        >
+          <Plus className="size-4" /> Add product
+        </Link>
       }
     >
       <AdminCard padding={false}>
@@ -127,7 +119,7 @@ export function ProductsListPage() {
         onClose={() => setDeleteId(null)}
         onConfirm={() => void handleDelete()}
         title="Delete product"
-        description="This will remove the product from the mock catalog."
+        description="This will permanently remove the product from your catalog."
       />
       <DeleteDialog
         isOpen={bulkOpen}

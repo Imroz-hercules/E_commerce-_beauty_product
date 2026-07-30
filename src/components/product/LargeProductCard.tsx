@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Product } from '@/types'
 import { productDetailsPath } from '@/constants'
+import { appConfig } from '@/config'
 import { cn, getProductImage } from '@/utils'
 import { ProductPrice } from './ProductPrice'
 import { ProductRating } from './ProductRating'
@@ -41,10 +42,21 @@ export function LargeProductCard({ product, className }: LargeProductCardProps) 
         <p className="mt-2 text-sm text-text-muted">{product.shortDescription}</p>
         <ProductRating rating={product.rating} reviewCount={product.reviewCount} className="mt-3" size="md" />
         <ProductPrice price={product.price} mrp={product.mrp} discount={product.discount} size="lg" className="mt-4" />
-        <div className="mt-auto flex flex-wrap gap-2 pt-6">
-          <AddToCartButton productSlug={product.slug} disabled={product.stock <= 0} />
-          <WishlistButton variant="button" productSlug={product.slug} productName={product.name} />
-        </div>
+        {appConfig.commerceEnabled ? (
+          <div className="mt-auto flex flex-wrap gap-2 pt-6">
+            <AddToCartButton productSlug={product.slug} disabled={product.stock <= 0} />
+            <WishlistButton variant="button" productSlug={product.slug} productName={product.name} />
+          </div>
+        ) : (
+          <div className="mt-auto pt-6">
+            <Link
+              to={productDetailsPath(product.slug)}
+              className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-white hover:bg-primary-hover"
+            >
+              View details
+            </Link>
+          </div>
+        )}
       </div>
     </article>
   )

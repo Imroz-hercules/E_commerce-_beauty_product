@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { ROUTES } from '@/constants'
+import { appConfig } from '@/config'
 import { MainLayout } from '@/layouts/MainLayout'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import { AdminLayout } from '@/layouts/AdminLayout'
@@ -151,10 +152,6 @@ const AdminPermissionsPage = lazyNamed(
 const PosBillingPage = lazyNamed(
   () => import('@/features/admin/billing'),
   'PosBillingPage',
-)
-const QuickPaymentPage = lazyNamed(
-  () => import('@/features/admin/billing'),
-  'QuickPaymentPage',
 )
 const SalesHistoryPage = lazyNamed(
   () => import('@/features/admin/billing'),
@@ -412,42 +409,52 @@ export const router = createBrowserRouter([
           },
           {
             path: ROUTES.WISHLIST,
-            element: (
+            element: appConfig.commerceEnabled ? (
               <LazyPage>
                 <WishlistPage />
               </LazyPage>
+            ) : (
+              <Navigate to={ROUTES.HOME} replace />
             ),
           },
           {
             path: ROUTES.CART,
-            element: (
+            element: appConfig.commerceEnabled ? (
               <LazyPage>
                 <CartPage />
               </LazyPage>
+            ) : (
+              <Navigate to={ROUTES.HOME} replace />
             ),
           },
           {
             path: ROUTES.CHECKOUT,
-            element: (
+            element: appConfig.commerceEnabled ? (
               <LazyPage>
                 <CheckoutPage />
               </LazyPage>
+            ) : (
+              <Navigate to={ROUTES.HOME} replace />
             ),
           },
           {
             path: ROUTES.PAYMENT_SUCCESS,
-            element: (
+            element: appConfig.commerceEnabled ? (
               <LazyPage>
                 <PaymentSuccessPage />
               </LazyPage>
+            ) : (
+              <Navigate to={ROUTES.HOME} replace />
             ),
           },
           {
             path: ROUTES.PAYMENT_FAILED,
-            element: (
+            element: appConfig.commerceEnabled ? (
               <LazyPage>
                 <PaymentFailedPage />
               </LazyPage>
+            ) : (
+              <Navigate to={ROUTES.HOME} replace />
             ),
           },
         ],
@@ -620,11 +627,7 @@ export const router = createBrowserRouter([
           },
           {
             path: 'billing/quick',
-            element: (
-              <LazyPage>
-                <QuickPaymentPage />
-              </LazyPage>
-            ),
+            element: <Navigate to={ROUTES.ADMIN_BILLING_POS} replace />,
           },
           {
             path: 'billing/history',

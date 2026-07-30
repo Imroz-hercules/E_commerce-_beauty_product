@@ -7,6 +7,10 @@ export const appConfig = {
   apiBaseUrl: env.apiBaseUrl,
   razorpayKeyId: env.razorpayKeyId,
   appEnv: env.appEnv,
+  /** Catalog showcase: hide cart, wishlist, and checkout until re-enabled. */
+  showcaseMode: env.showcaseMode,
+  /** Inverse of showcaseMode — true when commerce UI should show. */
+  commerceEnabled: !env.showcaseMode,
   defaultPageSize: DEFAULT_PAGE_SIZE,
   requestTimeoutMs: 15000,
 } as const
