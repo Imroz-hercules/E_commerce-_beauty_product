@@ -30,11 +30,10 @@ class CustomerRepository(BaseRepository[Customer]):
             statement = statement.where(Customer.is_deleted.is_(False))
         return self.db.scalars(statement).first()
 
-    def get_by_email(self, email: str) -> Customer | None:
-        statement = select(Customer).where(
-            Customer.email == email.lower().strip(),
-            Customer.is_deleted.is_(False),
-        )
+    def get_by_email(self, email: str, *, include_deleted: bool = False) -> Customer | None:
+        statement = select(Customer).where(Customer.email == email.lower().strip())
+        if not include_deleted:
+            statement = statement.where(Customer.is_deleted.is_(False))
         return self.db.scalars(statement).first()
 
     def next_customer_sequence(self) -> int:

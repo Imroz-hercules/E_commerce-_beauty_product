@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { appConfig } from '@/config'
 import { ensureAuthHydrated, useAuthStore } from '@/store/authStore'
 import { useCartStore } from '@/store/cartStore'
 import { useWishlistStore } from '@/store/wishlistStore'
@@ -17,8 +18,10 @@ export function AuthInitializer() {
     if (!hydrated || !isAuthenticated) return
     // Re-fetch /auth/me so DB role changes (e.g. promoted to admin) apply without forced re-login.
     void refreshProfile()
-    void useCartStore.getState().hydrateFromApi()
-    void useWishlistStore.getState().hydrateFromApi()
+    if (appConfig.commerceEnabled) {
+      void useCartStore.getState().hydrateFromApi()
+      void useWishlistStore.getState().hydrateFromApi()
+    }
   }, [hydrated, isAuthenticated, refreshProfile])
 
   return null

@@ -19,7 +19,6 @@ const commerceEnabled = appConfig.commerceEnabled
 export function Header() {
   const navigate = useNavigate()
   const [isMobileOpen, setIsMobileOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const openMiniCart = useCartStore((state) => state.openMiniCart)
   const cartCount = useCartStore((state) =>
@@ -33,7 +32,6 @@ export function Header() {
   const { data: categoriesData } = useCategories(
     { page_size: 8, active_only: true },
   )
-  // Categories only needed when the mobile menu is open
   const categories = isMobileOpen ? (categoriesData?.items ?? []) : []
 
   useEffect(() => {
@@ -47,7 +45,6 @@ export function Header() {
     event.preventDefault()
     const query = searchQuery.trim()
     navigate(query ? `${ROUTES.SEARCH}?q=${encodeURIComponent(query)}` : ROUTES.SEARCH)
-    setSearchOpen(false)
     setIsMobileOpen(false)
   }
 
@@ -56,9 +53,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-[var(--z-sticky)] border-b border-border/70 bg-background">
-      <Container className="relative grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 sm:h-16 md:h-[4.5rem]">
+      <Container className="relative flex h-14 items-center gap-2 sm:h-16 md:h-[4.5rem] md:gap-4">
         {/* Left: mobile menu + desktop nav */}
-        <div className="flex items-center justify-start gap-1">
+        <div className="flex shrink-0 items-center justify-start gap-1">
           <button
             type="button"
             className={cn(iconBtn, 'lg:hidden')}
@@ -75,22 +72,44 @@ export function Header() {
         {/* Center logo */}
         <Link
           to={ROUTES.HOME}
-          className="font-display justify-self-center text-center text-[1.35rem] font-medium tracking-[-0.02em] text-text sm:text-2xl md:text-[1.75rem]"
+          className="font-display shrink-0 text-[1.2rem] font-medium tracking-[-0.02em] text-text sm:text-xl md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:text-[1.75rem]"
         >
           {APP_NAME}
         </Link>
 
-        {/* Right icons */}
-        <div className="flex items-center justify-end gap-0 sm:gap-0.5">
-          <button
-            type="button"
-            className={iconBtn}
-            aria-label="Search"
-            aria-expanded={searchOpen}
-            onClick={() => setSearchOpen((open) => !open)}
+        {/* Right: search + account */}
+        <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-1 sm:gap-2 md:max-w-md lg:max-w-lg">
+          <form onSubmit={submitSearch} className="hidden min-w-0 flex-1 items-center gap-1 sm:flex">
+            <div className="relative min-w-0 flex-1">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-text-muted"
+                strokeWidth={1.5}
+                aria-hidden
+              />
+              <Input
+                type="search"
+                name="q"
+                placeholder="Search the collection…"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                aria-label="Search products"
+                className="h-9 rounded-none border-border bg-surface pl-8 text-sm"
+              />
+            </div>
+            <Button type="submit" size="sm" className="shrink-0">
+              Search
+            </Button>
+          </form>
+
+          {/* Mobile search — opens /search */}
+          <Link
+            to={ROUTES.SEARCH}
+            className={cn(iconBtn, 'sm:hidden')}
+            aria-label="Search products"
           >
             <Search className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.5} />
-          </button>
+          </Link>
+
           {commerceEnabled ? (
             <>
               <Link
@@ -120,6 +139,7 @@ export function Header() {
               </button>
             </>
           ) : null}
+
           {isAuthenticated ? (
             <>
               {showAdmin ? (
@@ -155,15 +175,14 @@ export function Header() {
         </div>
       </Container>
 
-      {/* Expandable search */}
-      {searchOpen ? (
-        <div className="border-t border-border/70 bg-background">
-          <Container className="py-3">
-            <form onSubmit={submitSearch} className="flex gap-2">
+      {/* Mobile drawer */}
+      {isMobileOpen ? (
+        <div className="border-t border-border bg-background lg:hidden">
+          <Container className="max-h-[min(70vh,520px)] space-y-5 overflow-y-auto py-5">
+            <form onSubmit={submitSearch} className="flex gap-2 sm:hidden">
               <Input
                 type="search"
                 name="q"
-                autoFocus
                 placeholder="Search the collection…"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
@@ -174,14 +193,6 @@ export function Header() {
                 Search
               </Button>
             </form>
-          </Container>
-        </div>
-      ) : null}
-
-      {/* Mobile drawer */}
-      {isMobileOpen ? (
-        <div className="border-t border-border bg-background lg:hidden">
-          <Container className="max-h-[min(70vh,520px)] space-y-5 overflow-y-auto py-5">
             <MobileNavigation items={navItems} onNavigate={() => setIsMobileOpen(false)} />
             <div className="flex flex-wrap gap-3 border-t border-border/70 pt-4 sm:hidden">
               {commerceEnabled ? (

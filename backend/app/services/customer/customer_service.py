@@ -50,10 +50,15 @@ class CustomerService(BaseService):
             self.db.refresh(existing)
             return existing
 
-        by_email = self.customers.get_by_email(user.email)
+        by_email = self.customers.get_by_email(user.email, include_deleted=True)
         if by_email is not None:
             if by_email.user_id and by_email.user_id != user.id:
                 raise ConflictException("Customer email already linked to another user")
+            if by_email.is_deleted:
+                by_email.is_deleted = False
+                by_email.is_active = True
+                by_email.deleted_at = None
+                by_email.status = CustomerStatus.ACTIVE
             by_email.user_id = user.id
             self._sync_from_user(by_email, user)
             if not by_email.customer_number:
